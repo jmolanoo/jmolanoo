@@ -8,7 +8,7 @@
       }
     </style>
     <clipPath id="pillCrClip">
-      <rect x="1.5" y="1.5" width="165" height="41" rx="10" ry="10"/>
+      <rect x="1.5" y="1.5" width="165" height="41" rx="22" ry="22"/>
     </clipPath>
     <radialGradient id="pillGlow" cx="16%" cy="50%" r="65%">
       <stop offset="0%" stop-color="#FF6B00" stop-opacity="0.34"/>
@@ -22,15 +22,15 @@
   </defs>
 
   <g clip-path="url(#pillCrClip)">
-    <rect x="1.5" y="1.5" width="165" height="41" rx="10" fill="#091317"/>
-    <rect x="1.5" y="1.5" width="165" height="41" rx="10" fill="url(#pillGlow)"/>
+    <rect x="1.5" y="1.5" width="165" height="41" rx="22" fill="#091317"/>
+    <rect x="1.5" y="1.5" width="165" height="41" rx="22" fill="url(#pillGlow)"/>
     <polygon points="-50,0 -15,0 -35,44 -70,44" fill="#a7eff1" opacity="0.22">
       <animateTransform attributeName="transform" type="translate"
         values="-20 0;258 0;258 0" keyTimes="0;0.45;1"
         dur="4.8s" begin="0.9s" repeatCount="indefinite"/>
     </polygon>
   </g>
-  <rect class="pill-border" x="1.5" y="1.5" width="165" height="41" rx="10" fill="none" stroke="url(#pillStroke)" stroke-width="1.6"/>
+  <rect class="pill-border" x="1.5" y="1.5" width="165" height="41" rx="22" fill="none" stroke="url(#pillStroke)" stroke-width="1.6"/>
 
   <g transform="translate(15, 11) scale(0.92)"><circle cx="12" cy="10" r="7.5" fill="#FF6B00"/><path fill="#FFFFFF" d="m12 5.4 1.35 2.75 3.03.44-2.19 2.13.52 3.01L12 12.3l-2.71 1.43.52-3.01-2.19-2.13 3.03-.44z"/><path fill="#FF6B00" d="M8.5 16.5 7 22l5-2.6L17 22l-1.5-5.5z"/></g>
   <text x="101.0" y="27" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, Ubuntu, sans-serif" font-size="14" font-weight="600" fill="#f2fbfc">Credly Cert</text>

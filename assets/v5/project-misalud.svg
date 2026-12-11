@@ -64,66 +64,66 @@
   <g transform="translate(24.0, 358.0)">
   <defs>
     <clipPath id="tagClip_misalud_0">
-      <rect width="66" height="26" rx="7" ry="7"/>
+      <rect width="66" height="26" rx="4" ry="4"/>
     </clipPath>
   </defs>
   <g clip-path="url(#tagClip_misalud_0)">
-    <rect width="66" height="26" rx="7" fill="#0c1d23" fill-opacity="0.95"/>
+    <rect width="66" height="26" rx="4" fill="#0c1d23" fill-opacity="0.95"/>
     <polygon points="-45,0 -15,0 -35,26 -65,26" fill="#a7eff1" opacity="0.24">
       <animateTransform attributeName="transform" type="translate" values="-20 0;151 0;151 0" keyTimes="0;0.42;1" dur="5.0s" begin="0.00s" repeatCount="indefinite"/>
     </polygon>
   </g>
-  <rect width="66" height="26" rx="7" fill="none" stroke="#00687a" stroke-opacity="0.95" stroke-width="1.2"/>
+  <rect width="66" height="26" rx="4" fill="none" stroke="#00687a" stroke-opacity="0.95" stroke-width="1.2"/>
   <text x="33.0" y="17.3" text-anchor="middle" font-family="ui-monospace, JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#a7eff1">Java</text>
 </g><g transform="translate(98.0, 358.0)">
   <defs>
     <clipPath id="tagClip_misalud_1">
-      <rect width="127" height="26" rx="7" ry="7"/>
+      <rect width="127" height="26" rx="4" ry="4"/>
     </clipPath>
   </defs>
   <g clip-path="url(#tagClip_misalud_1)">
-    <rect width="127" height="26" rx="7" fill="#0c1d23" fill-opacity="0.95"/>
+    <rect width="127" height="26" rx="4" fill="#0c1d23" fill-opacity="0.95"/>
     <polygon points="-45,0 -15,0 -35,26 -65,26" fill="#a7eff1" opacity="0.24">
       <animateTransform attributeName="transform" type="translate" values="-20 0;212 0;212 0" keyTimes="0;0.42;1" dur="5.0s" begin="0.40s" repeatCount="indefinite"/>
     </polygon>
   </g>
-  <rect width="127" height="26" rx="7" fill="none" stroke="#00687a" stroke-opacity="0.95" stroke-width="1.2"/>
+  <rect width="127" height="26" rx="4" fill="none" stroke="#00687a" stroke-opacity="0.95" stroke-width="1.2"/>
   <text x="63.5" y="17.3" text-anchor="middle" font-family="ui-monospace, JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#a7eff1">Spring Security</text>
 </g><g transform="translate(233.0, 358.0)">
   <defs>
     <clipPath id="tagClip_misalud_2">
-      <rect width="66" height="26" rx="7" ry="7"/>
+      <rect width="66" height="26" rx="4" ry="4"/>
     </clipPath>
   </defs>
   <g clip-path="url(#tagClip_misalud_2)">
-    <rect width="66" height="26" rx="7" fill="#0c1d23" fill-opacity="0.95"/>
+    <rect width="66" height="26" rx="4" fill="#0c1d23" fill-opacity="0.95"/>
     <polygon points="-45,0 -15,0 -35,26 -65,26" fill="#a7eff1" opacity="0.24">
       <animateTransform attributeName="transform" type="translate" values="-20 0;151 0;151 0" keyTimes="0;0.42;1" dur="5.0s" begin="0.80s" repeatCount="indefinite"/>
     </polygon>
   </g>
-  <rect width="66" height="26" rx="7" fill="none" stroke="#00687a" stroke-opacity="0.95" stroke-width="1.2"/>
+  <rect width="66" height="26" rx="4" fill="none" stroke="#00687a" stroke-opacity="0.95" stroke-width="1.2"/>
   <text x="33.0" y="17.3" text-anchor="middle" font-family="ui-monospace, JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#a7eff1">MySQL</text>
 </g><g transform="translate(307.0, 358.0)">
   <defs>
     <clipPath id="tagClip_misalud_3">
-      <rect width="66" height="26" rx="7" ry="7"/>
+      <rect width="66" height="26" rx="4" ry="4"/>
     </clipPath>
   </defs>
   <g clip-path="url(#tagClip_misalud_3)">
-    <rect width="66" height="26" rx="7" fill="#0c1d23" fill-opacity="0.95"/>
+    <rect width="66" height="26" rx="4" fill="#0c1d23" fill-opacity="0.95"/>
     <polygon points="-45,0 -15,0 -35,26 -65,26" fill="#a7eff1" opacity="0.24">
       <animateTransform attributeName="transform" type="translate" values="-20 0;151 0;151 0" keyTimes="0;0.42;1" dur="5.0s" begin="1.20s" repeatCount="indefinite"/>
     </polygon>
   </g>
-  <rect width="66" height="26" rx="7" fill="none" stroke="#00687a" stroke-opacity="0.95" stroke-width="1.2"/>
+  <rect width="66" height="26" rx="4" fill="none" stroke="#00687a" stroke-opacity="0.95" stroke-width="1.2"/>
   <text x="33.0" y="17.3" text-anchor="middle" font-family="ui-monospace, JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#a7eff1">i18n</text>
 </g>
 
-  <rect x="24" y="402" width="168" height="35" rx="9" fill="url(#btnGrad)"/>
+  <rect x="24" y="402" width="168" height="35" rx="6" fill="url(#btnGrad)"/>
   <text x="108" y="424" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, Ubuntu, sans-serif" font-size="12.5" font-weight="700" fill="#060d10">View Repository  ↗</text>
 
-  <rect x="490" y="404" width="30" height="30" rx="8" fill="#0c1d23" stroke="#13343b" stroke-width="1"/>
+  <rect x="490" y="404" width="30" height="30" rx="5" fill="#0c1d23" stroke="#13343b" stroke-width="1"/>
   <text x="505" y="423" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#9ecad0">&lt;/&gt;</text>
-  <rect x="526" y="404" width="30" height="30" rx="8" fill="#0c1d23" stroke="#1cabb0" stroke-opacity="0.65" stroke-width="1"/>
+  <rect x="526" y="404" width="30" height="30" rx="5" fill="#0c1d23" stroke="#1cabb0" stroke-opacity="0.65" stroke-width="1"/>
   <text x="541" y="423" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#a7eff1">↗</text>
 </svg>

@@ -1,11 +1,11 @@
 <p align="center">
-  <img src="./assets/hero-main.svg?v=4" width="100%" alt="Jairo Molano — Software Engineering · Software Development · Problem Solving · AI Integration"/>
+  <img src="./assets/v5/hero-main.svg" width="100%" alt="Jairo Molano — Software Engineering · Software Development · Problem Solving · AI Integration"/>
 </p>
 
 <br/>
 
 <!-- ── About Me (sin encasillar en tecnologías) + Planeta pixel-art animado ── -->
-<img align="right" src="./assets/about-planet.svg?v=4" width="174" alt="Pixel Art Animated Space Planet"/>
+<img align="right" src="./assets/v5/about-planet.svg" width="174" alt="Pixel Art Animated Space Planet"/>
 
 ### About Me
 
@@ -18,16 +18,16 @@ Integro **Inteligencia Artificial** dentro de los flujos de los proyectos para a
 <!-- ── Pills animadas de redes y credenciales con logos oficiales ── -->
 <p align="center">
   <a href="https://www.linkedin.com/in/jairo-molano-salgado-455987455/">
-    <img src="./assets/pill-linkedin.svg?v=4" height="42" alt="LinkedIn"/>
+    <img src="./assets/v5/pill-linkedin.svg" height="42" alt="LinkedIn"/>
   </a>&nbsp;
   <a href="mailto:lulucas0228@gmail.com">
-    <img src="./assets/pill-email.svg?v=4" height="42" alt="Email"/>
+    <img src="./assets/v5/pill-email.svg" height="42" alt="Email"/>
   </a>&nbsp;
   <a href="https://www.credly.com/go/IyW6zl7P">
-    <img src="./assets/pill-credly.svg?v=4" height="42" alt="GitHub Foundations Credly"/>
+    <img src="./assets/v5/pill-credly.svg" height="42" alt="GitHub Foundations Credly"/>
   </a>&nbsp;
   <a href="https://github.com/jmolanoo?tab=repositories">
-    <img src="./assets/pill-repos.svg?v=4" height="42" alt="GitHub"/>
+    <img src="./assets/v5/pill-repos.svg" height="42" alt="GitHub"/>
   </a>
 </p>
 
@@ -38,19 +38,19 @@ Integro **Inteligencia Artificial** dentro de los flujos de los proyectos para a
 
 <div align="center">
   <a href="https://github.com/jmolanoo/tienda">
-    <img src="./assets/project-tienda.svg?v=4" width="49%" alt="Tienda La Doña — E-Commerce &amp; Admin"/>
+    <img src="./assets/v5/project-tienda.svg" width="49%" alt="Tienda La Doña — E-Commerce &amp; Admin"/>
   </a>
   <a href="https://github.com/jmolanoo/Project-Mi-Salud">
-    <img src="./assets/project-misalud.svg?v=4" width="49%" alt="Mi Salud — Clinical Multi-Role Platform"/>
+    <img src="./assets/v5/project-misalud.svg" width="49%" alt="Mi Salud — Clinical Multi-Role Platform"/>
   </a>
 </div>
 
 <div align="center">
   <a href="https://github.com/jmolanoo/flore_project">
-    <img src="./assets/project-flore.svg?v=4" width="49%" alt="Flore — Bilingual Restaurant Platform"/>
+    <img src="./assets/v5/project-flore.svg" width="49%" alt="Flore — Bilingual Restaurant Platform"/>
   </a>
   <a href="https://github.com/jmolanoo/mi-salud-project">
-    <img src="./assets/project-misalud-v2.svg?v=4" width="49%" alt="Mi Salud v2 — Docker Architecture"/>
+    <img src="./assets/v5/project-misalud-v2.svg" width="49%" alt="Mi Salud v2 — Docker Architecture"/>
   </a>
 </div>
 
@@ -80,7 +80,7 @@ Integro **Inteligencia Artificial** dentro de los flujos de los proyectos para a
 
 <!-- ── Main Tech Stack Card ── -->
 <p align="center">
-  <img src="./assets/stack-showcase.svg?v=4" width="100%" alt="Main Tech Stack"/>
+  <img src="./assets/v5/stack-showcase.svg" width="100%" alt="Main Tech Stack"/>
 </p>
 
 <p align="center">

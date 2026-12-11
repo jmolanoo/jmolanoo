@@ -28,8 +28,8 @@ C_MUTED = "#9ecad0"
 C_BORDER = "#13343b"
 
 ROOT = Path("/home/molano/Perfil_Profesional/GitHub/jmolanoo")
-ASSETS = ROOT / "assets"
-PREVIEWS = ASSETS / "previews"
+ASSETS = ROOT / "assets" / "v5"
+PREVIEWS = ROOT / "assets" / "previews"
 
 
 def est_w(text: str, char_w: float = 7.2) -> int:
@@ -112,22 +112,22 @@ def build_hero_main() -> str:
     unified_spec_bar = f'''<g transform="translate({bar_x:.1f}, {bar_y})">
     <defs>
       <clipPath id="heroUnifiedBarClip">
-        <rect width="{bar_w}" height="{bar_h}" rx="10" ry="10"/>
+        <rect width="{bar_w}" height="{bar_h}" rx="5" ry="5"/>
       </clipPath>
     </defs>
     <g clip-path="url(#heroUnifiedBarClip)">
-      <rect width="{bar_w}" height="{bar_h}" rx="10" fill="{C_PILL}" fill-opacity="0.86"/>
+      <rect width="{bar_w}" height="{bar_h}" rx="5" fill="{C_PILL}" fill-opacity="0.86"/>
       <polygon points="-70,0 -20,0 -50,{bar_h} -100,{bar_h}" fill="{C_AQUA}" opacity="0.20">
         <animateTransform attributeName="transform" type="translate"
           values="-20 0;{bar_w + 110} 0;{bar_w + 110} 0" keyTimes="0;0.48;1"
           dur="5.5s" repeatCount="indefinite"/>
       </polygon>
     </g>
-    <rect width="{bar_w}" height="{bar_h}" rx="10" fill="none" stroke="{C_CYAN}" stroke-opacity="0.72" stroke-width="1.3"/>
+    <rect width="{bar_w}" height="{bar_h}" rx="5" fill="none" stroke="{C_CYAN}" stroke-opacity="0.72" stroke-width="1.3"/>
     {''.join(spec_texts)}
   </g>'''
 
-    # Pills inferiores sin punto/vineta, cuadradas redondeadas (rx=7) con shimmer
+    # Pills inferiores sin punto/vineta, cuadradas levemente redondeadas (rx=4) con shimmer
     tech_pills = ["Java", "Spring Boot", "React", "Node.js", "Databases", "Docker"]
     tech_items: List[Tuple[str, int]] = [(t, est_w(t, 7.5) + 28) for t in tech_pills]
     gap2 = 12
@@ -142,7 +142,7 @@ def build_hero_main() -> str:
                 y=248,
                 pw=pw,
                 ph=33,
-                rx=7,
+                rx=4,
                 fill=C_VOID,
                 fill_opacity="0.84",
                 stroke=C_CYAN,
@@ -358,9 +358,9 @@ def build_social_pill(
     width: int,
     delay: str,
 ) -> str:
-    """Pill cuadrada redondeada (rx=10) con logo oficial original a color + shimmer."""
+    """Pill bien redondeada en capsula (rx=22) con logo oficial original a color + shimmer."""
     h = 44
-    r = 10
+    r = 22
     safe = html.escape(label, quote=True)
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{h}" viewBox="0 0 {width} {h}" role="img" aria-label="{safe}">
   <defs>
@@ -421,7 +421,7 @@ def build_project_card(
     safe_title = html.escape(title, quote=True)
     safe_sub = html.escape(subtitle, quote=True)
 
-    # Pills cuadradas redondeadas (rx=7) sin versiones con shimmer
+    # Pills cuadradas levemente redondeadas (rx=4) sin versiones con shimmer
     tag_x = 24
     tag_y = 358
     tags_svg: List[str] = []
@@ -436,7 +436,7 @@ def build_project_card(
                 y=tag_y,
                 pw=tw,
                 ph=26,
-                rx=7,
+                rx=4,
                 fill=C_PILL,
                 fill_opacity="0.95",
                 stroke=C_TEAL,
@@ -516,12 +516,12 @@ def build_project_card(
 
   {''.join(tags_svg)}
 
-  <rect x="24" y="402" width="168" height="35" rx="9" fill="url(#btnGrad)"/>
+  <rect x="24" y="402" width="168" height="35" rx="6" fill="url(#btnGrad)"/>
   <text x="108" y="424" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, Ubuntu, sans-serif" font-size="12.5" font-weight="700" fill="{C_VOID}">View Repository  ↗</text>
 
-  <rect x="490" y="404" width="30" height="30" rx="8" fill="{C_PILL}" stroke="{C_BORDER}" stroke-width="1"/>
+  <rect x="490" y="404" width="30" height="30" rx="5" fill="{C_PILL}" stroke="{C_BORDER}" stroke-width="1"/>
   <text x="505" y="423" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="{C_MUTED}">&lt;/&gt;</text>
-  <rect x="526" y="404" width="30" height="30" rx="8" fill="{C_PILL}" stroke="{C_CYAN}" stroke-opacity="0.65" stroke-width="1"/>
+  <rect x="526" y="404" width="30" height="30" rx="5" fill="{C_PILL}" stroke="{C_CYAN}" stroke-opacity="0.65" stroke-width="1"/>
   <text x="541" y="423" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="{C_AQUA}">↗</text>
 </svg>
 '''
@@ -547,7 +547,7 @@ def build_stack_showcase() -> str:
                     y=y,
                     pw=pw,
                     ph=38,
-                    rx=9,
+                    rx=5,
                     fill=C_CARD,
                     fill_opacity="0.78",
                     stroke=C_CYAN,
