@@ -10,7 +10,7 @@
     </style>
 
     <clipPath id="stackClip">
-      <rect x="1" y="1" width="1198" height="234" rx="24" ry="24"/>
+      <rect x="1" y="1" width="1198" height="234" rx="22" ry="22"/>
     </clipPath>
 
     <filter id="stackBlur" x="-30%" y="-30%" width="160%" height="160%">
@@ -41,185 +41,174 @@
     <ellipse cx="610" cy="60" rx="240" ry="90" fill="#00687a" opacity="0.32" filter="url(#stackBlur)"/>
   </g>
 
-  <rect x="1" y="1" width="1198" height="234" rx="24" fill="none" stroke="#13343b" stroke-width="1.5"/>
-  <rect class="stack-rim" x="1.5" y="1.5" width="1197" height="233" rx="24" fill="none" stroke="url(#stackRimGrad)" stroke-width="1.6" stroke-dasharray="200 600"/>
+  <rect x="1" y="1" width="1198" height="234" rx="22" fill="none" stroke="#13343b" stroke-width="1.5"/>
+  <rect class="stack-rim" x="1.5" y="1.5" width="1197" height="233" rx="22" fill="none" stroke="url(#stackRimGrad)" stroke-width="1.6" stroke-dasharray="200 600"/>
 
   <text x="600" y="54" text-anchor="middle" font-family="ui-monospace, JetBrains Mono, Ubuntu Mono, monospace" font-size="13" font-weight="700" letter-spacing="6" fill="#a7eff1">STACK</text>
 
-  <g transform="translate(256.5, 84.0)">
+  <g transform="translate(264.5, 84.0)">
   <defs>
     <clipPath id="stackR1_0">
-      <rect width="78" height="38" rx="19" ry="19"/>
+      <rect width="78" height="38" rx="9" ry="9"/>
     </clipPath>
   </defs>
   <g clip-path="url(#stackR1_0)">
-    <rect width="78" height="38" rx="19" fill="#091317" fill-opacity="0.76"/>
+    <rect width="78" height="38" rx="9" fill="#091317" fill-opacity="0.78"/>
     <polygon points="-45,0 -15,0 -35,38 -65,38" fill="#a7eff1" opacity="0.24">
       <animateTransform attributeName="transform" type="translate" values="-20 0;163 0;163 0" keyTimes="0;0.42;1" dur="5.2s" begin="0.00s" repeatCount="indefinite"/>
     </polygon>
   </g>
-  <rect width="78" height="38" rx="19" fill="none" stroke="#1cabb0" stroke-opacity="0.52" stroke-width="1.2"/>
-  
+  <rect width="78" height="38" rx="9" fill="none" stroke="#1cabb0" stroke-opacity="0.54" stroke-width="1.2"/>
   <text x="39.0" y="23.3" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, Ubuntu, sans-serif" font-size="13.5" font-weight="600" fill="#f2fbfc">Java</text>
 </g>
-  <g transform="translate(346.5, 84.0)">
+  <g transform="translate(354.5, 84.0)">
   <defs>
     <clipPath id="stackR1_1">
-      <rect width="118" height="38" rx="19" ry="19"/>
+      <rect width="118" height="38" rx="9" ry="9"/>
     </clipPath>
   </defs>
   <g clip-path="url(#stackR1_1)">
-    <rect width="118" height="38" rx="19" fill="#091317" fill-opacity="0.76"/>
+    <rect width="118" height="38" rx="9" fill="#091317" fill-opacity="0.78"/>
     <polygon points="-45,0 -15,0 -35,38 -65,38" fill="#a7eff1" opacity="0.24">
       <animateTransform attributeName="transform" type="translate" values="-20 0;203 0;203 0" keyTimes="0;0.42;1" dur="5.2s" begin="0.45s" repeatCount="indefinite"/>
     </polygon>
   </g>
-  <rect width="118" height="38" rx="19" fill="none" stroke="#1cabb0" stroke-opacity="0.52" stroke-width="1.2"/>
-  
+  <rect width="118" height="38" rx="9" fill="none" stroke="#1cabb0" stroke-opacity="0.54" stroke-width="1.2"/>
   <text x="59.0" y="23.3" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, Ubuntu, sans-serif" font-size="13.5" font-weight="600" fill="#f2fbfc">Spring Boot</text>
 </g>
-  <g transform="translate(476.5, 84.0)">
+  <g transform="translate(484.5, 84.0)">
   <defs>
     <clipPath id="stackR1_2">
-      <rect width="148" height="38" rx="19" ry="19"/>
+      <rect width="148" height="38" rx="9" ry="9"/>
     </clipPath>
   </defs>
   <g clip-path="url(#stackR1_2)">
-    <rect width="148" height="38" rx="19" fill="#091317" fill-opacity="0.76"/>
+    <rect width="148" height="38" rx="9" fill="#091317" fill-opacity="0.78"/>
     <polygon points="-45,0 -15,0 -35,38 -65,38" fill="#a7eff1" opacity="0.24">
       <animateTransform attributeName="transform" type="translate" values="-20 0;233 0;233 0" keyTimes="0;0.42;1" dur="5.2s" begin="0.90s" repeatCount="indefinite"/>
     </polygon>
   </g>
-  <rect width="148" height="38" rx="19" fill="none" stroke="#1cabb0" stroke-opacity="0.52" stroke-width="1.2"/>
-  
+  <rect width="148" height="38" rx="9" fill="none" stroke="#1cabb0" stroke-opacity="0.54" stroke-width="1.2"/>
   <text x="74.0" y="23.3" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, Ubuntu, sans-serif" font-size="13.5" font-weight="600" fill="#f2fbfc">Spring Security</text>
 </g>
-  <g transform="translate(636.5, 84.0)">
+  <g transform="translate(644.5, 84.0)">
   <defs>
     <clipPath id="stackR1_3">
-      <rect width="78" height="38" rx="19" ry="19"/>
+      <rect width="78" height="38" rx="9" ry="9"/>
     </clipPath>
   </defs>
   <g clip-path="url(#stackR1_3)">
-    <rect width="78" height="38" rx="19" fill="#091317" fill-opacity="0.76"/>
+    <rect width="78" height="38" rx="9" fill="#091317" fill-opacity="0.78"/>
     <polygon points="-45,0 -15,0 -35,38 -65,38" fill="#a7eff1" opacity="0.24">
       <animateTransform attributeName="transform" type="translate" values="-20 0;163 0;163 0" keyTimes="0;0.42;1" dur="5.2s" begin="1.35s" repeatCount="indefinite"/>
     </polygon>
   </g>
-  <rect width="78" height="38" rx="19" fill="none" stroke="#1cabb0" stroke-opacity="0.52" stroke-width="1.2"/>
-  
+  <rect width="78" height="38" rx="9" fill="none" stroke="#1cabb0" stroke-opacity="0.54" stroke-width="1.2"/>
   <text x="39.0" y="23.3" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, Ubuntu, sans-serif" font-size="13.5" font-weight="600" fill="#f2fbfc">React</text>
 </g>
-  <g transform="translate(726.5, 84.0)">
+  <g transform="translate(734.5, 84.0)">
   <defs>
     <clipPath id="stackR1_4">
-      <rect width="87" height="38" rx="19" ry="19"/>
+      <rect width="87" height="38" rx="9" ry="9"/>
     </clipPath>
   </defs>
   <g clip-path="url(#stackR1_4)">
-    <rect width="87" height="38" rx="19" fill="#091317" fill-opacity="0.76"/>
+    <rect width="87" height="38" rx="9" fill="#091317" fill-opacity="0.78"/>
     <polygon points="-45,0 -15,0 -35,38 -65,38" fill="#a7eff1" opacity="0.24">
       <animateTransform attributeName="transform" type="translate" values="-20 0;172 0;172 0" keyTimes="0;0.42;1" dur="5.2s" begin="1.80s" repeatCount="indefinite"/>
     </polygon>
   </g>
-  <rect width="87" height="38" rx="19" fill="none" stroke="#1cabb0" stroke-opacity="0.52" stroke-width="1.2"/>
-  
+  <rect width="87" height="38" rx="9" fill="none" stroke="#1cabb0" stroke-opacity="0.54" stroke-width="1.2"/>
   <text x="43.5" y="23.3" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, Ubuntu, sans-serif" font-size="13.5" font-weight="600" fill="#f2fbfc">Node.js</text>
 </g>
-  <g transform="translate(825.5, 84.0)">
+  <g transform="translate(833.5, 84.0)">
   <defs>
     <clipPath id="stackR1_5">
-      <rect width="118" height="38" rx="19" ry="19"/>
+      <rect width="102" height="38" rx="9" ry="9"/>
     </clipPath>
   </defs>
   <g clip-path="url(#stackR1_5)">
-    <rect width="118" height="38" rx="19" fill="#091317" fill-opacity="0.76"/>
+    <rect width="102" height="38" rx="9" fill="#091317" fill-opacity="0.78"/>
     <polygon points="-45,0 -15,0 -35,38 -65,38" fill="#a7eff1" opacity="0.24">
-      <animateTransform attributeName="transform" type="translate" values="-20 0;203 0;203 0" keyTimes="0;0.42;1" dur="5.2s" begin="2.25s" repeatCount="indefinite"/>
+      <animateTransform attributeName="transform" type="translate" values="-20 0;187 0;187 0" keyTimes="0;0.42;1" dur="5.2s" begin="2.25s" repeatCount="indefinite"/>
     </polygon>
   </g>
-  <rect width="118" height="38" rx="19" fill="none" stroke="#1cabb0" stroke-opacity="0.52" stroke-width="1.2"/>
-  
-  <text x="59.0" y="23.3" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, Ubuntu, sans-serif" font-size="13.5" font-weight="600" fill="#f2fbfc">SQL &amp; NoSQL</text>
+  <rect width="102" height="38" rx="9" fill="none" stroke="#1cabb0" stroke-opacity="0.54" stroke-width="1.2"/>
+  <text x="51.0" y="23.3" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, Ubuntu, sans-serif" font-size="13.5" font-weight="600" fill="#f2fbfc">Databases</text>
 </g>
-  <g transform="translate(286.0, 138.0)">
+  <g transform="translate(290.0, 138.0)">
   <defs>
     <clipPath id="stackR2_0">
-      <rect width="80" height="38" rx="19" ry="19"/>
+      <rect width="80" height="38" rx="9" ry="9"/>
     </clipPath>
   </defs>
   <g clip-path="url(#stackR2_0)">
-    <rect width="80" height="38" rx="19" fill="#091317" fill-opacity="0.76"/>
+    <rect width="80" height="38" rx="9" fill="#091317" fill-opacity="0.78"/>
     <polygon points="-45,0 -15,0 -35,38 -65,38" fill="#a7eff1" opacity="0.24">
       <animateTransform attributeName="transform" type="translate" values="-20 0;165 0;165 0" keyTimes="0;0.42;1" dur="5.2s" begin="0.35s" repeatCount="indefinite"/>
     </polygon>
   </g>
-  <rect width="80" height="38" rx="19" fill="none" stroke="#1cabb0" stroke-opacity="0.52" stroke-width="1.2"/>
-  
+  <rect width="80" height="38" rx="9" fill="none" stroke="#1cabb0" stroke-opacity="0.54" stroke-width="1.2"/>
   <text x="40.0" y="23.3" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, Ubuntu, sans-serif" font-size="13.5" font-weight="600" fill="#f2fbfc">Docker</text>
 </g>
-  <g transform="translate(378.0, 138.0)">
+  <g transform="translate(382.0, 138.0)">
   <defs>
     <clipPath id="stackR2_1">
-      <rect width="125" height="38" rx="19" ry="19"/>
+      <rect width="125" height="38" rx="9" ry="9"/>
     </clipPath>
   </defs>
   <g clip-path="url(#stackR2_1)">
-    <rect width="125" height="38" rx="19" fill="#091317" fill-opacity="0.76"/>
+    <rect width="125" height="38" rx="9" fill="#091317" fill-opacity="0.78"/>
     <polygon points="-45,0 -15,0 -35,38 -65,38" fill="#a7eff1" opacity="0.24">
       <animateTransform attributeName="transform" type="translate" values="-20 0;210 0;210 0" keyTimes="0;0.42;1" dur="5.2s" begin="0.80s" repeatCount="indefinite"/>
     </polygon>
   </g>
-  <rect width="125" height="38" rx="19" fill="none" stroke="#1cabb0" stroke-opacity="0.52" stroke-width="1.2"/>
-  
+  <rect width="125" height="38" rx="9" fill="none" stroke="#1cabb0" stroke-opacity="0.54" stroke-width="1.2"/>
   <text x="62.5" y="23.3" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, Ubuntu, sans-serif" font-size="13.5" font-weight="600" fill="#f2fbfc">Tailwind CSS</text>
 </g>
-  <g transform="translate(515.0, 138.0)">
+  <g transform="translate(519.0, 138.0)">
   <defs>
     <clipPath id="stackR2_2">
-      <rect width="102" height="38" rx="19" ry="19"/>
+      <rect width="102" height="38" rx="9" ry="9"/>
     </clipPath>
   </defs>
   <g clip-path="url(#stackR2_2)">
-    <rect width="102" height="38" rx="19" fill="#091317" fill-opacity="0.76"/>
+    <rect width="102" height="38" rx="9" fill="#091317" fill-opacity="0.78"/>
     <polygon points="-45,0 -15,0 -35,38 -65,38" fill="#a7eff1" opacity="0.24">
       <animateTransform attributeName="transform" type="translate" values="-20 0;187 0;187 0" keyTimes="0;0.42;1" dur="5.2s" begin="1.25s" repeatCount="indefinite"/>
     </polygon>
   </g>
-  <rect width="102" height="38" rx="19" fill="none" stroke="#1cabb0" stroke-opacity="0.52" stroke-width="1.2"/>
-  
+  <rect width="102" height="38" rx="9" fill="none" stroke="#1cabb0" stroke-opacity="0.54" stroke-width="1.2"/>
   <text x="51.0" y="23.3" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, Ubuntu, sans-serif" font-size="13.5" font-weight="600" fill="#f2fbfc">REST APIs</text>
 </g>
-  <g transform="translate(629.0, 138.0)">
+  <g transform="translate(633.0, 138.0)">
   <defs>
     <clipPath id="stackR2_3">
-      <rect width="125" height="38" rx="19" ry="19"/>
+      <rect width="125" height="38" rx="9" ry="9"/>
     </clipPath>
   </defs>
   <g clip-path="url(#stackR2_3)">
-    <rect width="125" height="38" rx="19" fill="#091317" fill-opacity="0.76"/>
+    <rect width="125" height="38" rx="9" fill="#091317" fill-opacity="0.78"/>
     <polygon points="-45,0 -15,0 -35,38 -65,38" fill="#a7eff1" opacity="0.24">
       <animateTransform attributeName="transform" type="translate" values="-20 0;210 0;210 0" keyTimes="0;0.42;1" dur="5.2s" begin="1.70s" repeatCount="indefinite"/>
     </polygon>
   </g>
-  <rect width="125" height="38" rx="19" fill="none" stroke="#1cabb0" stroke-opacity="0.52" stroke-width="1.2"/>
-  
+  <rect width="125" height="38" rx="9" fill="none" stroke="#1cabb0" stroke-opacity="0.54" stroke-width="1.2"/>
   <text x="62.5" y="23.3" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, Ubuntu, sans-serif" font-size="13.5" font-weight="600" fill="#f2fbfc">Git &amp; GitHub</text>
 </g>
-  <g transform="translate(766.0, 138.0)">
+  <g transform="translate(770.0, 138.0)">
   <defs>
     <clipPath id="stackR2_4">
-      <rect width="148" height="38" rx="19" ry="19"/>
+      <rect width="140" height="38" rx="9" ry="9"/>
     </clipPath>
   </defs>
   <g clip-path="url(#stackR2_4)">
-    <rect width="148" height="38" rx="19" fill="#091317" fill-opacity="0.76"/>
+    <rect width="140" height="38" rx="9" fill="#091317" fill-opacity="0.78"/>
     <polygon points="-45,0 -15,0 -35,38 -65,38" fill="#a7eff1" opacity="0.24">
-      <animateTransform attributeName="transform" type="translate" values="-20 0;233 0;233 0" keyTimes="0;0.42;1" dur="5.2s" begin="2.15s" repeatCount="indefinite"/>
+      <animateTransform attributeName="transform" type="translate" values="-20 0;225 0;225 0" keyTimes="0;0.42;1" dur="5.2s" begin="2.15s" repeatCount="indefinite"/>
     </polygon>
   </g>
-  <rect width="148" height="38" rx="19" fill="none" stroke="#1cabb0" stroke-opacity="0.52" stroke-width="1.2"/>
-  
-  <text x="74.0" y="23.3" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, Ubuntu, sans-serif" font-size="13.5" font-weight="600" fill="#f2fbfc">AI Agents &amp; MCP</text>
+  <rect width="140" height="38" rx="9" fill="none" stroke="#1cabb0" stroke-opacity="0.54" stroke-width="1.2"/>
+  <text x="70.0" y="23.3" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, Ubuntu, sans-serif" font-size="13.5" font-weight="600" fill="#f2fbfc">AI Integration</text>
 </g>
 </svg>

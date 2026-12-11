@@ -8,7 +8,7 @@
       }
     </style>
     <clipPath id="pillLiClip">
-      <rect x="1.5" y="1.5" width="149" height="41" rx="22" ry="22"/>
+      <rect x="1.5" y="1.5" width="149" height="41" rx="10" ry="10"/>
     </clipPath>
     <radialGradient id="pillGlow" cx="16%" cy="50%" r="65%">
       <stop offset="0%" stop-color="#0A66C2" stop-opacity="0.34"/>
@@ -22,15 +22,15 @@
   </defs>
 
   <g clip-path="url(#pillLiClip)">
-    <rect x="1.5" y="1.5" width="149" height="41" rx="22" fill="#091317"/>
-    <rect x="1.5" y="1.5" width="149" height="41" rx="22" fill="url(#pillGlow)"/>
+    <rect x="1.5" y="1.5" width="149" height="41" rx="10" fill="#091317"/>
+    <rect x="1.5" y="1.5" width="149" height="41" rx="10" fill="url(#pillGlow)"/>
     <polygon points="-50,0 -15,0 -35,44 -70,44" fill="#a7eff1" opacity="0.22">
       <animateTransform attributeName="transform" type="translate"
         values="-20 0;242 0;242 0" keyTimes="0;0.45;1"
         dur="4.8s" begin="0s" repeatCount="indefinite"/>
     </polygon>
   </g>
-  <rect class="pill-border" x="1.5" y="1.5" width="149" height="41" rx="22" fill="none" stroke="url(#pillStroke)" stroke-width="1.6"/>
+  <rect class="pill-border" x="1.5" y="1.5" width="149" height="41" rx="10" fill="none" stroke="url(#pillStroke)" stroke-width="1.6"/>
 
   <g transform="translate(15, 11) scale(0.92)"><path fill="#0A66C2" d="M20.45 2H3.55A1.55 1.55 0 0 0 2 3.55v16.9A1.55 1.55 0 0 0 3.55 22h16.9A1.55 1.55 0 0 0 22 20.45V3.55A1.55 1.55 0 0 0 20.45 2z"/><path fill="#FFFFFF" d="M8.08 18.8H5.35V9.98h2.73v8.82zM6.71 8.78a1.58 1.58 0 1 1 0-3.16 1.58 1.58 0 0 1 0 3.16zm12.09 10.02h-2.73v-4.29c0-1.02-.02-2.34-1.42-2.34-1.43 0-1.65 1.11-1.65 2.26v4.37H10.3V9.98h2.62v1.2h.04c.36-.69 1.26-1.42 2.59-1.42 2.77 0 3.25 1.82 3.25 4.2v4.84z"/></g>
   <text x="93.0" y="27" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, Ubuntu, sans-serif" font-size="14" font-weight="600" fill="#f2fbfc">LinkedIn</text>
