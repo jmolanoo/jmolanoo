@@ -1,9 +1,9 @@
 <p align="center">
-  <img src="./assets/v6/hero-main.svg" width="100%" alt="Jairo Molano — Software Engineering · Software Development · Problem Solving · AI Integration"/>
+  <img src="./assets/v7/hero-main.svg" width="100%" alt="Jairo Molano — Software Engineering · Software Development · Problem Solving · AI Integration"/>
 </p>
 
 <!-- ── About Me (compacto, subido, combinando buen uso de IA + integracion en proyectos) ── -->
-<img align="right" src="./assets/v6/about-planet.svg" width="168" alt="Pixel Art Animated Space Planet"/>
+<img align="right" src="./assets/v7/about-planet.svg" width="168" alt="Pixel Art Animated Space Planet"/>
 
 ### About Me
 
@@ -16,16 +16,17 @@ Combino el dominio práctico de flujos asistidos por **IA** (*agentes, skills y 
 <!-- ── Pills redondeadas de redes y credenciales con logos oficiales ── -->
 <p align="center">
   <a href="https://www.linkedin.com/in/jairo-molano-salgado-455987455/">
-    <img src="./assets/v6/pill-linkedin.svg" height="42" alt="LinkedIn"/>
+    <img src="./assets/v7/pill-linkedin.svg" height="42" alt="LinkedIn"/>
   </a>&nbsp;
   <a href="mailto:lulucas0228@gmail.com">
-    <img src="./assets/v6/pill-email.svg" height="42" alt="Email"/>
+    <img src="./assets/v7/pill-email.svg" height="42" alt="Email"/>
   </a>&nbsp;
-  <a href="https://www.credly.com/go/IyW6zl7P">
-    <img src="./assets/v6/pill-credly.svg" height="42" alt="GitHub Foundations Credly"/>
+  <!-- TODO: actualizar href con URL final del portafolio web cuando se despliegue -->
+  <a href="https://github.com/jmolanoo#featured-projects">
+    <img src="./assets/v7/pill-portfolio.svg" height="42" alt="Portfolio"/>
   </a>&nbsp;
   <a href="https://github.com/jmolanoo?tab=repositories">
-    <img src="./assets/v6/pill-repos.svg" height="42" alt="GitHub"/>
+    <img src="./assets/v7/pill-repos.svg" height="42" alt="GitHub"/>
   </a>
 </p>
 
@@ -34,19 +35,19 @@ Combino el dominio práctico de flujos asistidos por **IA** (*agentes, skills y 
 
 <div align="center">
   <a href="https://github.com/jmolanoo/tienda">
-    <img src="./assets/v6/project-tienda.svg" width="49%" alt="Tienda La Doña — E-Commerce &amp; Admin"/>
+    <img src="./assets/v7/project-tienda.svg" width="49%" alt="Tienda La Doña — E-Commerce &amp; Admin"/>
   </a>
   <a href="https://github.com/jmolanoo/Project-Mi-Salud">
-    <img src="./assets/v6/project-misalud.svg" width="49%" alt="Mi Salud — Clinical Multi-Role Platform"/>
+    <img src="./assets/v7/project-misalud.svg" width="49%" alt="Mi Salud — Clinical Multi-Role Platform"/>
   </a>
 </div>
 
 <div align="center">
   <a href="https://github.com/jmolanoo/flore_project">
-    <img src="./assets/v6/project-flore.svg" width="49%" alt="Flore — Bilingual Restaurant Platform"/>
+    <img src="./assets/v7/project-flore.svg" width="49%" alt="Flore — Bilingual Restaurant Platform"/>
   </a>
   <a href="https://github.com/jmolanoo/mi-salud-project">
-    <img src="./assets/v6/project-misalud-v2.svg" width="49%" alt="Mi Salud v2 — Docker Architecture"/>
+    <img src="./assets/v7/project-misalud-v2.svg" width="49%" alt="Mi Salud v2 — Docker Architecture"/>
   </a>
 </div>
 
@@ -70,7 +71,7 @@ Combino el dominio práctico de flujos asistidos por **IA** (*agentes, skills y 
 
 <!-- ── Main Tech Stack Card (mesh blur multi-tono + pixel-art cohete a la izquierda) ── -->
 <p align="center">
-  <img src="./assets/v6/stack-showcase.svg" width="100%" alt="Main Tech Stack"/>
+  <img src="./assets/v7/stack-showcase.svg" width="100%" alt="Main Tech Stack"/>
 </p>
 
 <p align="center">

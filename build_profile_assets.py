@@ -28,7 +28,7 @@ C_MUTED = "#9ecad0"
 C_BORDER = "#13343b"
 
 ROOT = Path("/home/molano/Perfil_Profesional/GitHub/jmolanoo")
-ASSETS = ROOT / "assets" / "v6"
+ASSETS = ROOT / "assets" / "v7"
 PREVIEWS = ROOT / "assets" / "previews"
 
 
@@ -208,7 +208,7 @@ def build_hero_main() -> str:
         )
         tx += pw + gap2
 
-    terminal_svg = build_pixel_terminal(408, 72)
+    terminal_svg = build_pixel_terminal(384, 72)
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Jairo Molano — Software Engineering · Software Development">
   <defs>
@@ -261,7 +261,7 @@ def build_hero_main() -> str:
 
   <!-- Terminal pixel-art + Titulo principal centrado -->
   {terminal_svg}
-  <text x="624" y="104" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, Ubuntu, sans-serif" font-size="48" font-weight="800" letter-spacing="0.4" fill="{C_TEXT}">Jairo Molano</text>
+  <text x="450" y="104" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Inter, Ubuntu, sans-serif" font-size="48" font-weight="800" letter-spacing="0.4" fill="{C_TEXT}">Jairo Molano</text>
 
   <text x="600" y="144" text-anchor="middle" font-family="ui-monospace, JetBrains Mono, Ubuntu Mono, monospace" font-size="13.5" font-weight="600" letter-spacing="1.2" fill="{C_AQUA}">Software Engineering  ·  Software Development  ·  Problem Solving  ·  AI Integration</text>
 
@@ -680,8 +680,8 @@ def build_stack_showcase() -> str:
     </linearGradient>
 
     <linearGradient id="stackRimGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#4c1d95"/>
-      <stop offset="35%" stop-color="#1d4ed8"/>
+      <stop offset="0%" stop-color="{C_TEAL}"/>
+      <stop offset="35%" stop-color="#11676a"/>
       <stop offset="70%" stop-color="{C_CYAN}"/>
       <stop offset="100%" stop-color="{C_AQUA}"/>
     </linearGradient>
@@ -690,21 +690,21 @@ def build_stack_showcase() -> str:
   <g clip-path="url(#stackClip)">
     <rect width="{w}" height="{h}" fill="url(#stackBg)"/>
 
-    <!-- Mesh blur multi-tono revuelto y animado -->
-    <ellipse cx="180" cy="185" rx="260" ry="130" fill="#4c1d95" opacity="0.42" filter="url(#stackBlur)">
+    <!-- Mesh blur multi-tono revuelto y animado dentro de la paleta teal/aqua -->
+    <ellipse cx="180" cy="185" rx="260" ry="130" fill="#0a4f5c" opacity="0.48" filter="url(#stackBlur)">
       <animate attributeName="cx" values="180;310;180" dur="13s" repeatCount="indefinite"/>
       <animate attributeName="cy" values="185;120;185" dur="11s" repeatCount="indefinite"/>
     </ellipse>
-    <ellipse cx="470" cy="50" rx="240" ry="120" fill="#1d4ed8" opacity="0.38" filter="url(#stackBlur)">
+    <ellipse cx="470" cy="50" rx="240" ry="120" fill="#11676a" opacity="0.44" filter="url(#stackBlur)">
       <animate attributeName="cx" values="470;620;470" dur="10s" repeatCount="indefinite"/>
     </ellipse>
-    <ellipse cx="760" cy="195" rx="280" ry="130" fill="#10b981" opacity="0.30" filter="url(#stackBlur)">
+    <ellipse cx="760" cy="195" rx="280" ry="130" fill="#4cb89f" opacity="0.32" filter="url(#stackBlur)">
       <animate attributeName="cx" values="760;630;760" dur="12s" repeatCount="indefinite"/>
     </ellipse>
-    <ellipse cx="1040" cy="70" rx="260" ry="130" fill="{C_CYAN}" opacity="0.36" filter="url(#stackBlur)">
+    <ellipse cx="1040" cy="70" rx="260" ry="130" fill="{C_CYAN}" opacity="0.38" filter="url(#stackBlur)">
       <animate attributeName="cx" values="1040;900;1040" dur="11s" repeatCount="indefinite"/>
     </ellipse>
-    <ellipse cx="590" cy="125" rx="220" ry="95" fill="{C_TEAL}" opacity="0.40" filter="url(#stackBlur)"/>
+    <ellipse cx="590" cy="125" rx="220" ry="95" fill="{C_TEAL}" opacity="0.42" filter="url(#stackBlur)"/>
   </g>
 
   <rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="{r}" fill="none" stroke="{C_BORDER}" stroke-width="1.5"/>
@@ -743,11 +743,11 @@ def main() -> None:
         '<path fill="#C5221F" d="M2 8.9l4.5-3.4v5.7L2 7.8z"/>'
         '</g>'
     )
-    credly_logo = (
-        '<g transform="translate(15, 11) scale(0.92)">'
-        '<circle cx="12" cy="10" r="7.5" fill="#FF6B00"/>'
-        '<path fill="#FFFFFF" d="m12 5.4 1.35 2.75 3.03.44-2.19 2.13.52 3.01L12 12.3l-2.71 1.43.52-3.01-2.19-2.13 3.03-.44z"/>'
-        '<path fill="#FF6B00" d="M8.5 16.5 7 22l5-2.6L17 22l-1.5-5.5z"/>'
+    portfolio_logo = (
+        '<g transform="translate(15, 11) scale(0.92)" fill="none" stroke="#a7eff1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'
+        '<circle cx="12" cy="12" r="9"/>'
+        '<ellipse cx="12" cy="12" rx="4" ry="9"/>'
+        '<path d="M3.5 9h17M3.5 15h17"/>'
         '</g>'
     )
     github_logo = (
@@ -766,7 +766,7 @@ def main() -> None:
     pills_spec = [
         ("pill-linkedin.svg", "pillLiClip", "LinkedIn", "#0A66C2", linkedin_logo, 152, "0s"),
         ("pill-email.svg", "pillEmClip", "Email", "#EA4335", gmail_logo, 134, "0.45s"),
-        ("pill-credly.svg", "pillCrClip", "Credly Cert", "#FF6B00", credly_logo, 168, "0.9s"),
+        ("pill-portfolio.svg", "pillPfClip", "Portfolio", "#1cabb0", portfolio_logo, 154, "0.9s"),
         ("pill-repos.svg", "pillGhClip", "GitHub", "#1cabb0", github_logo, 148, "1.35s"),
     ]
     for fname, cid, lbl, glow_c, logo_svg, pw, d in pills_spec:
