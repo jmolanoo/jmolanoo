@@ -1,9 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="220" height="220" viewBox="0 0 220 220" role="img" aria-label="Animated Teal Orbital Planet">
   <defs>
     <style>
-      .planet-bob {
-        animation: bobbing 5s ease-in-out infinite;
-      }
+      .planet-bob { animation: bobbing 5s ease-in-out infinite; }
       @keyframes bobbing {
         0%, 100% { transform: translateY(0px); }
         50% { transform: translateY(-7px); }
@@ -37,28 +35,22 @@
   </defs>
 
   <g class="planet-bob">
-    <!-- Halo exterior -->
     <circle cx="110" cy="110" r="64" fill="#1cabb0" opacity="0.16" filter="url(#planetGlow)"/>
 
-    <!-- Mitad trasera del anillo -->
     <g transform="rotate(-24 110 110)">
       <ellipse cx="110" cy="110" rx="88" ry="26" fill="none" stroke="url(#ringGrad)" stroke-width="5" stroke-opacity="0.45"/>
       <ellipse cx="110" cy="110" rx="74" ry="20" fill="none" stroke="#a7eff1" stroke-width="1.5" stroke-opacity="0.4" stroke-dasharray="8 6"/>
     </g>
 
-    <!-- Esfera principal -->
     <circle cx="110" cy="110" r="46" fill="url(#sphereGrad)" filter="url(#planetGlow)"/>
-    <!-- Bandas sutiles del planeta -->
     <path d="M 70 96 Q 110 108 150 96" fill="none" stroke="#a7eff1" stroke-opacity="0.32" stroke-width="2.5"/>
     <path d="M 67 118 Q 110 132 153 118" fill="none" stroke="#060d10" stroke-opacity="0.24" stroke-width="4"/>
 
-    <!-- Mitad delantera del anillo sobre la esfera -->
     <g transform="rotate(-24 110 110)" clip-path="url(#frontRingClip)">
       <ellipse cx="110" cy="110" rx="88" ry="26" fill="none" stroke="url(#ringGrad)" stroke-width="6"/>
       <ellipse cx="110" cy="110" rx="74" ry="20" fill="none" stroke="#a7eff1" stroke-width="1.8" stroke-opacity="0.8"/>
     </g>
 
-    <!-- Satelite orbital animado -->
     <g transform="rotate(-24 110 110)">
       <circle cx="198" cy="110" r="4.5" fill="#a7eff1">
         <animate attributeName="cx" values="198;110;22;110;198" dur="7s" repeatCount="indefinite"/>
@@ -67,7 +59,6 @@
       </circle>
     </g>
 
-    <!-- Destellos -->
     <circle cx="42" cy="48" r="2.2" fill="#a7eff1">
       <animate attributeName="opacity" values="0.2;1;0.2" dur="2.6s" repeatCount="indefinite"/>
     </circle>
