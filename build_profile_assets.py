@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Generador de todos los assets SVG animados y redondeados para jmolanoo/jmolanoo (v4).
+"""Generador de todos los assets SVG animados y redondeados para jmolanoo/jmolanoo (v6).
 
-Paleta maestra + paleta pixel-art de fondo-espacial.gif:
+Paleta maestra:
   - Deep Ocean Teal : #00687a
   - Pine Teal       : #11676a
   - Turquoise Cyan  : #1cabb0
@@ -28,7 +28,7 @@ C_MUTED = "#9ecad0"
 C_BORDER = "#13343b"
 
 ROOT = Path("/home/molano/Perfil_Profesional/GitHub/jmolanoo")
-ASSETS = ROOT / "assets" / "v5"
+ASSETS = ROOT / "assets" / "v6"
 PREVIEWS = ROOT / "assets" / "previews"
 
 
@@ -78,6 +78,42 @@ def render_shimmer_pill(
     )
 
 
+def build_pixel_terminal(x: int, y: int) -> str:
+    """Simbolo de terminal pixel-art (>_ en ventana compacta, ~38x34px)."""
+    u = 3  # 13x11 celdas = 39x33 px
+    cells: List[Tuple[int, int, int, int, str]] = [
+        # Marco ventana pixel-art
+        (1, 0, 11, 1, C_CYAN),
+        (0, 1, 1, 9, C_CYAN),
+        (12, 1, 1, 9, C_CYAN),
+        (1, 10, 11, 1, C_CYAN),
+        # Fondo oscuro interno + barra superior
+        (1, 1, 11, 9, C_VOID),
+        (1, 1, 11, 2, "#0d2b33"),
+        (2, 1, 1, 1, C_AQUA),
+        (4, 1, 1, 1, C_CYAN),
+        # Simbolo ">" en pixel-art
+        (2, 4, 1, 1, C_AQUA),
+        (3, 5, 1, 1, C_AQUA),
+        (4, 6, 1, 1, "#ffffff"),
+        (3, 7, 1, 1, C_AQUA),
+        (2, 8, 1, 1, C_AQUA),
+        # Simbolo "_" parpadeante en pixel-art
+    ]
+    rects = "\n    ".join(
+        f'<rect x="{cx * u}" y="{cy * u}" width="{cw * u}" height="{ch * u}" fill="{col}"/>'
+        for cx, cy, cw, ch, col in cells
+    )
+    return (
+        f'<g transform="translate({x}, {y})" shape-rendering="crispEdges">\n'
+        f'    {rects}\n'
+        f'    <rect x="{6 * u}" y="{8 * u}" width="{4 * u}" height="{u}" fill="{C_AQUA}">\n'
+        f'      <animate attributeName="opacity" values="1;0.15;1" dur="1.1s" calcMode="discrete" repeatCount="indefinite"/>\n'
+        f'    </rect>\n'
+        f'</g>'
+    )
+
+
 def build_hero_main() -> str:
     w, h, r = 1200, 355, 22
     gif_file = PREVIEWS / "fondo-espacial.gif"
@@ -86,25 +122,40 @@ def build_hero_main() -> str:
     gif_b64 = base64.b64encode(gif_file.read_bytes()).decode("ascii")
     gif_uri = f"data:image/gif;base64,{gif_b64}"
 
-    # Barra unificada grande cuadrada redondeada (rx=10) con las 4 especialidades y divisores
-    specs = ["Software Architecture", "Full-Stack Development", "AI Integration", "Problem Solving"]
-    bar_w = 816
+    # Barra unificada grande (rx=10) con los 4 iconos restaurados + divisores + shimmer
+    specs = [
+        ("Software Architecture", "M4 6h16M4 12h16M4 18h10"),
+        ("Full-Stack Development", "M3 5h18v12H3zM8 21h8"),
+        ("AI Integration", "M12 3v4M12 17v4M4.9 6.9l2.8 2.8M16.3 14.3l2.8 2.8M3 12h4M17 12h4"),
+        ("Problem Solving", "M9.5 19h5M10 22h4M12 3a6 6 0 0 0-3.5 10.9c.7.6 1 1.3 1 2.1h5c0-.8.3-1.5 1-2.1A6 6 0 0 0 12 3z"),
+    ]
+    bar_w = 888
     bar_h = 38
     bar_x = (w - bar_w) / 2.0
     bar_y = 190
     seg_w = bar_w / len(specs)
 
-    spec_texts: List[str] = []
-    for idx, label in enumerate(specs):
-        cx = seg_w * idx + seg_w / 2.0
-        spec_texts.append(
-            f'<text x="{cx:.1f}" y="23.5" text-anchor="middle" '
+    spec_items_svg: List[str] = []
+    for idx, (label, icon_d) in enumerate(specs):
+        seg_x = seg_w * idx
+        est_txt_w = len(label) * 6.8
+        icon_w = 18
+        total_inner = icon_w + 6 + est_txt_w
+        ix = seg_x + (seg_w - total_inner) / 2.0
+        tx = ix + icon_w + 6 + est_txt_w / 2.0
+
+        spec_items_svg.append(
+            f'<g transform="translate({ix:.1f}, 11) scale(0.67)" fill="none" stroke="{C_AQUA}" '
+            f'stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{icon_d}"/></g>'
+        )
+        spec_items_svg.append(
+            f'<text x="{tx:.1f}" y="23.5" text-anchor="middle" '
             f'font-family="-apple-system, BlinkMacSystemFont, Inter, Ubuntu, sans-serif" '
-            f'font-size="12.5" font-weight="600" fill="{C_TEXT}">{html.escape(label, quote=True)}</text>'
+            f'font-size="12.2" font-weight="600" fill="{C_TEXT}">{html.escape(label, quote=True)}</text>'
         )
         if idx < len(specs) - 1:
             dx = seg_w * (idx + 1)
-            spec_texts.append(
+            spec_items_svg.append(
                 f'<line x1="{dx:.1f}" y1="9" x2="{dx:.1f}" y2="{bar_h - 9}" '
                 f'stroke="{C_CYAN}" stroke-opacity="0.45" stroke-width="1.2"/>'
             )
@@ -112,22 +163,22 @@ def build_hero_main() -> str:
     unified_spec_bar = f'''<g transform="translate({bar_x:.1f}, {bar_y})">
     <defs>
       <clipPath id="heroUnifiedBarClip">
-        <rect width="{bar_w}" height="{bar_h}" rx="5" ry="5"/>
+        <rect width="{bar_w}" height="{bar_h}" rx="10" ry="10"/>
       </clipPath>
     </defs>
     <g clip-path="url(#heroUnifiedBarClip)">
-      <rect width="{bar_w}" height="{bar_h}" rx="5" fill="{C_PILL}" fill-opacity="0.86"/>
+      <rect width="{bar_w}" height="{bar_h}" rx="10" fill="{C_PILL}" fill-opacity="0.84"/>
       <polygon points="-70,0 -20,0 -50,{bar_h} -100,{bar_h}" fill="{C_AQUA}" opacity="0.20">
         <animateTransform attributeName="transform" type="translate"
           values="-20 0;{bar_w + 110} 0;{bar_w + 110} 0" keyTimes="0;0.48;1"
           dur="5.5s" repeatCount="indefinite"/>
       </polygon>
     </g>
-    <rect width="{bar_w}" height="{bar_h}" rx="5" fill="none" stroke="{C_CYAN}" stroke-opacity="0.72" stroke-width="1.3"/>
-    {''.join(spec_texts)}
+    <rect width="{bar_w}" height="{bar_h}" rx="10" fill="none" stroke="{C_CYAN}" stroke-opacity="0.72" stroke-width="1.3"/>
+    {''.join(spec_items_svg)}
   </g>'''
 
-    # Pills inferiores sin punto/vineta, cuadradas levemente redondeadas (rx=4) con shimmer
+    # Pills inferiores (rx=7 de v4, sin punto/vineta, con shimmer)
     tech_pills = ["Java", "Spring Boot", "React", "Node.js", "Databases", "Docker"]
     tech_items: List[Tuple[str, int]] = [(t, est_w(t, 7.5) + 28) for t in tech_pills]
     gap2 = 12
@@ -142,11 +193,11 @@ def build_hero_main() -> str:
                 y=248,
                 pw=pw,
                 ph=33,
-                rx=4,
+                rx=7,
                 fill=C_VOID,
-                fill_opacity="0.84",
+                fill_opacity="0.82",
                 stroke=C_CYAN,
-                stroke_opacity="0.65",
+                stroke_opacity="0.68",
                 text=lbl,
                 font_family="ui-monospace, JetBrains Mono, Ubuntu Mono, monospace",
                 font_size="12",
@@ -156,6 +207,8 @@ def build_hero_main() -> str:
             )
         )
         tx += pw + gap2
+
+    terminal_svg = build_pixel_terminal(408, 72)
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Jairo Molano — Software Engineering · Software Development">
   <defs>
@@ -172,14 +225,15 @@ def build_hero_main() -> str:
       <rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="{r}" ry="{r}"/>
     </clipPath>
 
+    <!-- Scrim suavizado para dejar el fondo espacial ligeramente mas claro -->
     <linearGradient id="heroScrim" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="{C_VOID}" stop-opacity="0.38"/>
-      <stop offset="50%" stop-color="{C_VOID}" stop-opacity="0.30"/>
-      <stop offset="100%" stop-color="{C_VOID}" stop-opacity="0.62"/>
+      <stop offset="0%" stop-color="{C_VOID}" stop-opacity="0.20"/>
+      <stop offset="50%" stop-color="{C_VOID}" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="{C_VOID}" stop-opacity="0.38"/>
     </linearGradient>
 
-    <radialGradient id="centerReadability" cx="50%" cy="46%" r="54%">
-      <stop offset="0%" stop-color="{C_VOID}" stop-opacity="0.56"/>
+    <radialGradient id="centerReadability" cx="50%" cy="46%" r="52%">
+      <stop offset="0%" stop-color="{C_VOID}" stop-opacity="0.34"/>
       <stop offset="100%" stop-color="{C_VOID}" stop-opacity="0"/>
     </radialGradient>
 
@@ -205,9 +259,9 @@ def build_hero_main() -> str:
   <rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="{r}" fill="none" stroke="{C_BORDER}" stroke-width="1.5"/>
   <rect class="border-shimmer" x="1.5" y="1.5" width="{w - 3}" height="{h - 3}" rx="{r}" fill="none" stroke="url(#tealFlow)" stroke-width="1.8" stroke-dasharray="220 680"/>
 
-  <!-- Titulo principal -->
-  <rect x="442" y="64" width="5" height="48" rx="2.5" fill="url(#tealFlow)"/>
-  <text x="612" y="104" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, Ubuntu, sans-serif" font-size="48" font-weight="800" letter-spacing="0.4" fill="{C_TEXT}">Jairo Molano</text>
+  <!-- Terminal pixel-art + Titulo principal centrado -->
+  {terminal_svg}
+  <text x="624" y="104" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, Ubuntu, sans-serif" font-size="48" font-weight="800" letter-spacing="0.4" fill="{C_TEXT}">Jairo Molano</text>
 
   <text x="600" y="144" text-anchor="middle" font-family="ui-monospace, JetBrains Mono, Ubuntu Mono, monospace" font-size="13.5" font-weight="600" letter-spacing="1.2" fill="{C_AQUA}">Software Engineering  ·  Software Development  ·  Problem Solving  ·  AI Integration</text>
 
@@ -221,29 +275,22 @@ def build_hero_main() -> str:
 
 def build_about_planet() -> str:
     """Planeta pixel-art animado con fondo transparente en paleta del GIF espacial."""
-    # Grid 28x28 con celda de 7px (= 196x196 centrado en 224x224)
-    # Paleta extraida del fondo pixel-art:
     pal: Dict[str, str] = {
-        "D": "#0d2530",  # sombra profunda
-        "T": "#13505b",  # teal oscuro
-        "C": "#1c7c8c",  # teal medio
-        "B": "#2c99a8",  # turquesa
-        "M": "#4cb89f",  # menta azulada
-        "G": "#64d2b4",  # menta brillante
-        "A": "#a7eff1",  # aqua claro
-        "L": "#e0fbfc",  # brillo alto
+        "D": "#0d2530",
+        "T": "#13505b",
+        "C": "#1c7c8c",
+        "B": "#2c99a8",
+        "M": "#4cb89f",
+        "G": "#64d2b4",
+        "A": "#a7eff1",
+        "L": "#e0fbfc",
     }
 
-    # Esfera pixel-art (radio ~6.5 celdas alrededor de (14,14)) + anillo inclinado pixelado
-    pixels: List[Tuple[int, int, str]] = []
     cx, cy, rad = 13.5, 13.5, 6.2
-
-    # 1. Anillo trasero (parte superior izquierda a superior derecha por detras)
     ring_back: List[Tuple[int, int, str]] = []
     ring_front: List[Tuple[int, int, str]] = []
     for gx in range(3, 25):
         for gy in range(4, 24):
-            # Transformar a eje inclinado ~ -24 grados
             dx = gx - cx
             dy = gy - cy
             rx_rot = dx * 0.91 - dy * 0.41
@@ -259,7 +306,6 @@ def build_about_planet() -> str:
                 else:
                     ring_front.append((gx, gy, col))
 
-    # 2. Esfera pixelada con bandas y sombreado
     sphere_pixels: List[Tuple[int, int, str]] = []
     for gx in range(6, 22):
         for gy in range(6, 22):
@@ -267,7 +313,6 @@ def build_about_planet() -> str:
             dy = gy - cy
             dist2 = dx * dx + dy * dy
             if dist2 <= rad * rad:
-                # Luz desde arriba-izquierda
                 light = -dx * 0.55 - dy * 0.65
                 band = (gx + gy * 2) % 5 == 0
                 if dist2 > (rad - 0.95) ** 2 and dx + dy > 2:
@@ -313,16 +358,10 @@ def build_about_planet() -> str:
   </defs>
 
   <g class="planet-bob">
-    <!-- Anillo trasero -->
     {to_rects(ring_back)}
-
-    <!-- Esfera pixel-art -->
     {to_rects(sphere_pixels)}
-
-    <!-- Anillo delantero -->
     {to_rects(ring_front)}
 
-    <!-- Estrellas pixel-art (+) -->
     <g class="px-star-a" fill="#e0fbfc">
       <rect x="35" y="42" width="5" height="5"/>
       <rect x="30" y="47" width="5" height="5"/>
@@ -338,7 +377,6 @@ def build_about_planet() -> str:
       <rect x="176" y="58" width="5" height="5"/>
     </g>
 
-    <!-- Pequeno satelite pixelado orbitando -->
     <g>
       <rect x="28" y="156" width="10" height="10" fill="#a7eff1"/>
       <rect x="30" y="158" width="4" height="4" fill="#e0fbfc"/>
@@ -408,9 +446,8 @@ def build_project_card(
     subtitle: str,
     tags: List[str],
     preview_file: Path,
-    delay: str,
 ) -> str:
-    """Tarjeta de proyecto con preview limpia mas alta (286px) ocupando todo el ancho."""
+    """Tarjeta de proyecto sin animacion de borde exterior y con boton #a7eff1."""
     w, h, r = 580, 460, 20
     if not preview_file.exists():
         raise FileNotFoundError(f"Preview requerida no encontrada: {preview_file}")
@@ -421,7 +458,7 @@ def build_project_card(
     safe_title = html.escape(title, quote=True)
     safe_sub = html.escape(subtitle, quote=True)
 
-    # Pills cuadradas levemente redondeadas (rx=4) sin versiones con shimmer
+    # Pills rx=7 de v4 con shimmer
     tag_x = 24
     tag_y = 358
     tags_svg: List[str] = []
@@ -436,7 +473,7 @@ def build_project_card(
                 y=tag_y,
                 pw=tw,
                 ph=26,
-                rx=4,
+                rx=7,
                 fill=C_PILL,
                 fill_opacity="0.95",
                 stroke=C_TEAL,
@@ -453,15 +490,6 @@ def build_project_card(
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{safe_title}">
   <defs>
-    <style>
-      .card-rim {{ animation: rimGlow 7s linear infinite; animation-delay: {delay}; }}
-      @keyframes rimGlow {{
-        0% {{ stroke-dashoffset: 620; opacity: 0.45; }}
-        50% {{ opacity: 0.9; }}
-        100% {{ stroke-dashoffset: 0; opacity: 0.45; }}
-      }}
-    </style>
-
     <clipPath id="cardClip_{card_key}">
       <rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="{r}" ry="{r}"/>
     </clipPath>
@@ -477,17 +505,6 @@ def build_project_card(
       <stop offset="100%" stop-color="{C_CARD}" stop-opacity="1"/>
     </linearGradient>
 
-    <linearGradient id="btnGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="{C_TEAL}"/>
-      <stop offset="100%" stop-color="{C_CYAN}"/>
-    </linearGradient>
-
-    <linearGradient id="rimGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="{C_CYAN}"/>
-      <stop offset="50%" stop-color="{C_AQUA}"/>
-      <stop offset="100%" stop-color="{C_TEAL}"/>
-    </linearGradient>
-
     <linearGradient id="sweepGrad" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="{C_AQUA}" stop-opacity="0"/>
       <stop offset="50%" stop-color="{C_AQUA}" stop-opacity="0.18"/>
@@ -498,7 +515,6 @@ def build_project_card(
   <g clip-path="url(#cardClip_{card_key})">
     <rect width="{w}" height="{h}" fill="url(#cardBg)"/>
 
-    <!-- Preview 100% limpia y mas alta ocupando todo el ancho superior -->
     <image href="{data_uri}" x="0" y="0" width="{w}" height="{prev_h}" preserveAspectRatio="xMidYMid slice"/>
     <rect x="-180" y="0" width="170" height="{prev_h}" fill="url(#sweepGrad)">
       <animate attributeName="x" values="-180;{w + 40};-180" dur="8s" repeatCount="indefinite"/>
@@ -507,37 +523,100 @@ def build_project_card(
     <line x1="0" y1="{prev_h}" x2="{w}" y2="{prev_h}" stroke="{C_CYAN}" stroke-opacity="0.28" stroke-width="1"/>
   </g>
 
+  <!-- Borde limpio estatico (sin animacion de lineas alrededor) -->
   <rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="{r}" fill="none" stroke="{C_BORDER}" stroke-width="1.5"/>
-  <rect class="card-rim" x="1.5" y="1.5" width="{w - 3}" height="{h - 3}" rx="{r}" fill="none" stroke="url(#rimGrad)" stroke-width="1.6" stroke-dasharray="180 440"/>
+  <rect x="1.5" y="1.5" width="{w - 3}" height="{h - 3}" rx="{r}" fill="none" stroke="{C_CYAN}" stroke-opacity="0.26" stroke-width="1"/>
 
-  <!-- Info inferior integrada -->
   <text x="24" y="318" font-family="-apple-system, BlinkMacSystemFont, Inter, Ubuntu, sans-serif" font-size="21" font-weight="800" fill="{C_TEXT}">{safe_title}</text>
   <text x="24" y="341" font-family="-apple-system, BlinkMacSystemFont, Inter, Ubuntu, sans-serif" font-size="12.5" font-weight="500" fill="{C_MUTED}">{safe_sub}</text>
 
   {''.join(tags_svg)}
 
-  <rect x="24" y="402" width="168" height="35" rx="6" fill="url(#btnGrad)"/>
+  <!-- Boton principal en color claro #a7eff1 para reducir saturacion -->
+  <rect x="24" y="402" width="168" height="35" rx="9" fill="{C_AQUA}"/>
   <text x="108" y="424" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, Ubuntu, sans-serif" font-size="12.5" font-weight="700" fill="{C_VOID}">View Repository  ↗</text>
 
-  <rect x="490" y="404" width="30" height="30" rx="5" fill="{C_PILL}" stroke="{C_BORDER}" stroke-width="1"/>
+  <rect x="490" y="404" width="30" height="30" rx="8" fill="{C_PILL}" stroke="{C_BORDER}" stroke-width="1"/>
   <text x="505" y="423" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="{C_MUTED}">&lt;/&gt;</text>
-  <rect x="526" y="404" width="30" height="30" rx="5" fill="{C_PILL}" stroke="{C_CYAN}" stroke-opacity="0.65" stroke-width="1"/>
+  <rect x="526" y="404" width="30" height="30" rx="8" fill="{C_PILL}" stroke="{C_AQUA}" stroke-opacity="0.65" stroke-width="1"/>
   <text x="541" y="423" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="{C_AQUA}">↗</text>
 </svg>
 '''
 
 
+def build_stack_rocket_pixel_art() -> str:
+    """Cohete espacial pixel-art animado a la izquierda dentro de la tarjeta STACK."""
+    # Grid 18x22 en celda 7px (~126x154)
+    u = 7
+    grid = [
+        "........AA........",
+        ".......ALL........",
+        ".......ALA........",
+        "......AALLA.......",
+        "......ACCCA.......",
+        ".....ACCLLCA......",
+        ".....ACLAACA......",
+        ".....ACCCCCA......",
+        ".....ATTTCCA......",
+        "....CATTTCCAC.....",
+        "....CATTTCCAC.....",
+        "...CCATTTCCACC....",
+        "...CCTTTTCCCTC....",
+        "..CC.TTTTCC..CC...",
+        "..C..TTTTCC...C...",
+        ".....T.TT.T.......",
+        "......AAAA........",
+    ]
+    cmap: Dict[str, str] = {
+        "A": "#a7eff1",
+        "L": "#e0fbfc",
+        "C": "#1cabb0",
+        "T": "#00687a",
+    }
+    rects: List[str] = []
+    for gy, row in enumerate(grid):
+        for gx, ch in enumerate(row):
+            if ch in cmap:
+                rects.append(
+                    f'<rect x="{gx * u}" y="{gy * u}" width="{u}" height="{u}" fill="{cmap[ch]}"/>'
+                )
+
+    return f'''<g transform="translate(52, 34)" shape-rendering="crispEdges">
+    <g class="rocket-bob">
+      {''.join(rects)}
+      <!-- Propulsor pixel-art animado -->
+      <g class="rocket-flame">
+        <rect x="{7 * u}" y="{17 * u}" width="{4 * u}" height="{u}" fill="#f4f9d8"/>
+        <rect x="{7 * u}" y="{18 * u}" width="{4 * u}" height="{u}" fill="#a7eff1"/>
+        <rect x="{8 * u}" y="{19 * u}" width="{2 * u}" height="{u}" fill="#1cabb0"/>
+        <rect x="{8 * u}" y="{20 * u}" width="{u}" height="{u}" fill="#00687a"/>
+      </g>
+    </g>
+    <!-- Estrellitas pixel-art alrededor -->
+    <rect x="6" y="18" width="5" height="5" fill="#e0fbfc">
+      <animate attributeName="opacity" values="0.2;1;0.2" dur="2.1s" calcMode="discrete" repeatCount="indefinite"/>
+    </rect>
+    <rect x="122" y="28" width="5" height="5" fill="#a7eff1">
+      <animate attributeName="opacity" values="1;0.25;1" dur="2.7s" calcMode="discrete" repeatCount="indefinite"/>
+    </rect>
+    <rect x="116" y="128" width="5" height="5" fill="#64d2b4">
+      <animate attributeName="opacity" values="0.3;0.95;0.3" dur="2.4s" calcMode="discrete" repeatCount="indefinite"/>
+    </rect>
+  </g>'''
+
+
 def build_stack_showcase() -> str:
-    """Tarjeta STACK aurora con pills cuadradas redondeadas (rx=9) y shimmer."""
+    """Tarjeta STACK con fondo mesh blur multi-tono dinamico y pixel-art a la izquierda."""
     w, h, r = 1200, 236, 22
     row1 = ["Java", "Spring Boot", "Spring Security", "React", "Node.js", "Databases"]
     row2 = ["Docker", "Tailwind CSS", "REST APIs", "Git & GitHub", "AI Integration"]
+    center_x = 690.0  # Centrado equilibrado dejando espacio al pixel-art izquierdo
 
     def render_row(items: List[str], y: int, prefix: str, base_delay: float) -> str:
         sized = [(lbl, est_w(lbl, 7.6) + 34) for lbl in items]
         gap = 12
         tot = sum(x[1] for x in sized) + gap * (len(sized) - 1)
-        cx = (w - tot) / 2.0
+        cx = center_x - tot / 2.0
         out: List[str] = []
         for idx, (lbl, pw) in enumerate(sized):
             out.append(
@@ -547,11 +626,11 @@ def build_stack_showcase() -> str:
                     y=y,
                     pw=pw,
                     ph=38,
-                    rx=5,
+                    rx=9,
                     fill=C_CARD,
-                    fill_opacity="0.78",
-                    stroke=C_CYAN,
-                    stroke_opacity="0.54",
+                    fill_opacity="0.72",
+                    stroke=C_AQUA,
+                    stroke_opacity="0.48",
                     text=lbl,
                     font_family="-apple-system, BlinkMacSystemFont, Inter, Ubuntu, sans-serif",
                     font_size="13.5",
@@ -563,14 +642,26 @@ def build_stack_showcase() -> str:
             cx += pw + gap
         return "\n  ".join(out)
 
+    rocket_svg = build_stack_rocket_pixel_art()
+
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Main Tech Stack">
   <defs>
     <style>
       .stack-rim {{ animation: stackRim 9s linear infinite; }}
+      .rocket-bob {{ animation: rBob 4.2s steps(6, end) infinite; }}
+      .rocket-flame {{ animation: rFlame 0.6s steps(2, end) infinite; }}
       @keyframes stackRim {{
         0% {{ stroke-dashoffset: 800; opacity: 0.4; }}
         50% {{ opacity: 0.85; }}
         100% {{ stroke-dashoffset: 0; opacity: 0.4; }}
+      }}
+      @keyframes rBob {{
+        0%, 100% {{ transform: translateY(0px); }}
+        50% {{ transform: translateY(-6px); }}
+      }}
+      @keyframes rFlame {{
+        0%, 100% {{ opacity: 1; }}
+        50% {{ opacity: 0.5; }}
       }}
     </style>
 
@@ -578,38 +669,51 @@ def build_stack_showcase() -> str:
       <rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="{r}" ry="{r}"/>
     </clipPath>
 
-    <filter id="stackBlur" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="65"/>
+    <filter id="stackBlur" x="-35%" y="-35%" width="170%" height="170%">
+      <feGaussianBlur stdDeviation="62"/>
     </filter>
 
     <linearGradient id="stackBg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="{C_VOID}"/>
-      <stop offset="50%" stop-color="{C_CARD}"/>
+      <stop offset="0%" stop-color="#050b12"/>
+      <stop offset="50%" stop-color="#091520"/>
       <stop offset="100%" stop-color="#071d22"/>
     </linearGradient>
 
     <linearGradient id="stackRimGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="{C_TEAL}"/>
-      <stop offset="50%" stop-color="{C_CYAN}"/>
+      <stop offset="0%" stop-color="#4c1d95"/>
+      <stop offset="35%" stop-color="#1d4ed8"/>
+      <stop offset="70%" stop-color="{C_CYAN}"/>
       <stop offset="100%" stop-color="{C_AQUA}"/>
     </linearGradient>
   </defs>
 
   <g clip-path="url(#stackClip)">
     <rect width="{w}" height="{h}" fill="url(#stackBg)"/>
-    <ellipse cx="260" cy="180" rx="280" ry="120" fill="{C_PINE}" opacity="0.45" filter="url(#stackBlur)">
-      <animate attributeName="cx" values="260;380;260" dur="12s" repeatCount="indefinite"/>
+
+    <!-- Mesh blur multi-tono revuelto y animado -->
+    <ellipse cx="180" cy="185" rx="260" ry="130" fill="#4c1d95" opacity="0.42" filter="url(#stackBlur)">
+      <animate attributeName="cx" values="180;310;180" dur="13s" repeatCount="indefinite"/>
+      <animate attributeName="cy" values="185;120;185" dur="11s" repeatCount="indefinite"/>
     </ellipse>
-    <ellipse cx="920" cy="120" rx="290" ry="130" fill="{C_CYAN}" opacity="0.30" filter="url(#stackBlur)">
-      <animate attributeName="cx" values="920;810;920" dur="10s" repeatCount="indefinite"/>
+    <ellipse cx="470" cy="50" rx="240" ry="120" fill="#1d4ed8" opacity="0.38" filter="url(#stackBlur)">
+      <animate attributeName="cx" values="470;620;470" dur="10s" repeatCount="indefinite"/>
     </ellipse>
-    <ellipse cx="610" cy="60" rx="240" ry="90" fill="{C_TEAL}" opacity="0.32" filter="url(#stackBlur)"/>
+    <ellipse cx="760" cy="195" rx="280" ry="130" fill="#10b981" opacity="0.30" filter="url(#stackBlur)">
+      <animate attributeName="cx" values="760;630;760" dur="12s" repeatCount="indefinite"/>
+    </ellipse>
+    <ellipse cx="1040" cy="70" rx="260" ry="130" fill="{C_CYAN}" opacity="0.36" filter="url(#stackBlur)">
+      <animate attributeName="cx" values="1040;900;1040" dur="11s" repeatCount="indefinite"/>
+    </ellipse>
+    <ellipse cx="590" cy="125" rx="220" ry="95" fill="{C_TEAL}" opacity="0.40" filter="url(#stackBlur)"/>
   </g>
 
   <rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="{r}" fill="none" stroke="{C_BORDER}" stroke-width="1.5"/>
   <rect class="stack-rim" x="1.5" y="1.5" width="{w - 3}" height="{h - 3}" rx="{r}" fill="none" stroke="url(#stackRimGrad)" stroke-width="1.6" stroke-dasharray="200 600"/>
 
-  <text x="600" y="54" text-anchor="middle" font-family="ui-monospace, JetBrains Mono, Ubuntu Mono, monospace" font-size="13" font-weight="700" letter-spacing="6" fill="{C_AQUA}">STACK</text>
+  <!-- Pixel-art a la izquierda -->
+  {rocket_svg}
+
+  <text x="{center_x:.0f}" y="54" text-anchor="middle" font-family="ui-monospace, JetBrains Mono, Ubuntu Mono, monospace" font-size="13" font-weight="700" letter-spacing="6" fill="{C_AQUA}">STACK</text>
 
   {render_row(row1, 84, "stackR1", 0.0)}
   {render_row(row2, 138, "stackR2", 0.35)}
@@ -676,7 +780,6 @@ def main() -> None:
             "E-Commerce para cliente real · Variantes, Carrito, Admin & OTP SMTP",
             ["Java", "Spring Boot", "MySQL", "Thymeleaf"],
             PREVIEWS / "tienda.jpg",
-            "0s",
         ),
         (
             "project-misalud.svg",
@@ -685,7 +788,6 @@ def main() -> None:
             "4 Portales RBAC · Spring Security Custom Auth · JasperReports · i18n",
             ["Java", "Spring Security", "MySQL", "i18n"],
             PREVIEWS / "misalud.jpg",
-            "1.2s",
         ),
         (
             "project-flore.svg",
@@ -694,7 +796,6 @@ def main() -> None:
             "Web bilingüe ES/EN · Menú dinámico, Domicilios, Reservas & API REST",
             ["React", "Node.js", "MongoDB", "Zod + JWT"],
             PREVIEWS / "flore.jpg",
-            "2.4s",
         ),
         (
             "project-misalud-v2.svg",
@@ -703,16 +804,15 @@ def main() -> None:
             "Evolución desacoplada SPA + API REST + PostgreSQL (Arquitectura IA)",
             ["React", "Spring Boot", "PostgreSQL", "Docker"],
             PREVIEWS / "misalud_v2.jpg",
-            "3.6s",
         ),
     ]
-    for fname, ckey, ttl, sub, tags, prev, d in cards_spec:
+    for fname, ckey, ttl, sub, tags, prev in cards_spec:
         (ASSETS / fname).write_text(
-            build_project_card(ckey, ttl, sub, tags, prev, d),
+            build_project_card(ckey, ttl, sub, tags, prev),
             encoding="utf-8",
         )
 
-    print("Generated 11 v4 animated SVG assets in", ASSETS)
+    print("Generated 11 v6 animated SVG assets in", ASSETS)
 
 
 if __name__ == "__main__":

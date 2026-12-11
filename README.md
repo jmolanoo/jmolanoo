@@ -1,60 +1,54 @@
 <p align="center">
-  <img src="./assets/v5/hero-main.svg" width="100%" alt="Jairo Molano — Software Engineering · Software Development · Problem Solving · AI Integration"/>
+  <img src="./assets/v6/hero-main.svg" width="100%" alt="Jairo Molano — Software Engineering · Software Development · Problem Solving · AI Integration"/>
 </p>
 
-<br/>
-
-<!-- ── About Me (sin encasillar en tecnologías) + Planeta pixel-art animado ── -->
-<img align="right" src="./assets/v5/about-planet.svg" width="174" alt="Pixel Art Animated Space Planet"/>
+<!-- ── About Me (compacto, subido, combinando buen uso de IA + integracion en proyectos) ── -->
+<img align="right" src="./assets/v6/about-planet.svg" width="168" alt="Pixel Art Animated Space Planet"/>
 
 ### About Me
 
-**Software Engineer** enfocado en diseñar arquitecturas limpias, resolver problemas complejos y construir sistemas de software robustos de extremo a extremo.
+**Software Engineer** enfocado en diseñar arquitecturas limpias, resolver problemas complejos y construir soluciones de software escalables de extremo a extremo, adaptándome con rapidez a distintos ecosistemas tecnológicos.
 
-Integro **Inteligencia Artificial** dentro de los flujos de los proyectos para automatizar procesos, optimizar operaciones y elevar la calidad del producto, adaptándome con agilidad a distintos ecosistemas y necesidades de negocio.
+Combino el dominio práctico de flujos asistidos por **IA** (*agentes, skills y MCPs* con criterio técnico) junto con la integración directa de **Inteligencia Artificial** en los proyectos para automatizar procesos, optimizar flujos y elevar la calidad del producto.
 
 <br clear="both"/>
 
-<!-- ── Pills animadas de redes y credenciales con logos oficiales ── -->
+<!-- ── Pills redondeadas de redes y credenciales con logos oficiales ── -->
 <p align="center">
   <a href="https://www.linkedin.com/in/jairo-molano-salgado-455987455/">
-    <img src="./assets/v5/pill-linkedin.svg" height="42" alt="LinkedIn"/>
+    <img src="./assets/v6/pill-linkedin.svg" height="42" alt="LinkedIn"/>
   </a>&nbsp;
   <a href="mailto:lulucas0228@gmail.com">
-    <img src="./assets/v5/pill-email.svg" height="42" alt="Email"/>
+    <img src="./assets/v6/pill-email.svg" height="42" alt="Email"/>
   </a>&nbsp;
   <a href="https://www.credly.com/go/IyW6zl7P">
-    <img src="./assets/v5/pill-credly.svg" height="42" alt="GitHub Foundations Credly"/>
+    <img src="./assets/v6/pill-credly.svg" height="42" alt="GitHub Foundations Credly"/>
   </a>&nbsp;
   <a href="https://github.com/jmolanoo?tab=repositories">
-    <img src="./assets/v5/pill-repos.svg" height="42" alt="GitHub"/>
+    <img src="./assets/v6/pill-repos.svg" height="42" alt="GitHub"/>
   </a>
 </p>
 
-<br/>
-
-<!-- ── Featured Projects (2x2 con preview limpia de borde a borde) ── -->
+<!-- ── Featured Projects (2x2 sin bordes animados, preview limpia y boton #a7eff1) ── -->
 ### Featured Projects
 
 <div align="center">
   <a href="https://github.com/jmolanoo/tienda">
-    <img src="./assets/v5/project-tienda.svg" width="49%" alt="Tienda La Doña — E-Commerce &amp; Admin"/>
+    <img src="./assets/v6/project-tienda.svg" width="49%" alt="Tienda La Doña — E-Commerce &amp; Admin"/>
   </a>
   <a href="https://github.com/jmolanoo/Project-Mi-Salud">
-    <img src="./assets/v5/project-misalud.svg" width="49%" alt="Mi Salud — Clinical Multi-Role Platform"/>
+    <img src="./assets/v6/project-misalud.svg" width="49%" alt="Mi Salud — Clinical Multi-Role Platform"/>
   </a>
 </div>
 
 <div align="center">
   <a href="https://github.com/jmolanoo/flore_project">
-    <img src="./assets/v5/project-flore.svg" width="49%" alt="Flore — Bilingual Restaurant Platform"/>
+    <img src="./assets/v6/project-flore.svg" width="49%" alt="Flore — Bilingual Restaurant Platform"/>
   </a>
   <a href="https://github.com/jmolanoo/mi-salud-project">
-    <img src="./assets/v5/project-misalud-v2.svg" width="49%" alt="Mi Salud v2 — Docker Architecture"/>
+    <img src="./assets/v6/project-misalud-v2.svg" width="49%" alt="Mi Salud v2 — Docker Architecture"/>
   </a>
 </div>
-
-<br/>
 
 <details>
   <summary><b>Detalles técnicos &amp; diferenciación transparente (Código Propio vs. AI-Native)</b></summary>
@@ -67,20 +61,16 @@ Integro **Inteligencia Artificial** dentro de los flujos de los proyectos para a
   </ul>
 </details>
 
-<br/>
-
-<!-- ── Languages & Tools (alineado a la izquierda + sin srcset para renderizar los 28 iconos) ── -->
+<!-- ── Languages & Tools (alineado a la izquierda, 2 filas x 14 iconos al 100% ancho) ── -->
 ### Languages & Tools
 
-<p align="center">
-  <img src="https://skillicons.dev/icons?i=java,js,py,html,css,spring,hibernate,react,vite,nodejs,express,tailwind,bootstrap,mysql,postgres,mongodb,git,github,docker,nginx,linux,bash,vscode,idea,postman,maven,npm,md&amp;perline=7&amp;theme=dark" alt="Languages and Tools"/>
+<p>
+  <img src="https://skillicons.dev/icons?i=java,js,py,html,css,spring,hibernate,react,vite,nodejs,express,tailwind,bootstrap,mysql,postgres,mongodb,git,github,docker,nginx,linux,bash,vscode,idea,postman,maven,npm,md&amp;perline=14&amp;theme=dark" width="100%" alt="Languages and Tools"/>
 </p>
 
-<br/>
-
-<!-- ── Main Tech Stack Card ── -->
+<!-- ── Main Tech Stack Card (mesh blur multi-tono + pixel-art cohete a la izquierda) ── -->
 <p align="center">
-  <img src="./assets/v5/stack-showcase.svg" width="100%" alt="Main Tech Stack"/>
+  <img src="./assets/v6/stack-showcase.svg" width="100%" alt="Main Tech Stack"/>
 </p>
 
 <p align="center">
