@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="168" height="44" viewBox="0 0 168 44" role="img" aria-label="GitHub Cert">
+  <defs>
+    <style>
+      .pill-border { animation: pillShimmer 5s ease-in-out infinite; animation-delay: 0.8s; }
+      @keyframes pillShimmer {
+        0%, 100% { stroke-opacity: 0.45; }
+        50% { stroke-opacity: 0.95; }
+      }
+    </style>
+    <radialGradient id="pillGlow" cx="18%" cy="50%" r="65%">
+      <stop offset="0%" stop-color="#1cabb0" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#00687a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="pillStroke" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00687a"/>
+      <stop offset="50%" stop-color="#1cabb0"/>
+      <stop offset="100%" stop-color="#a7eff1"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="1.5" y="1.5" width="165" height="41" rx="22" fill="#091317"/>
+  <rect x="1.5" y="1.5" width="165" height="41" rx="22" fill="url(#pillGlow)"/>
+  <rect class="pill-border" x="1.5" y="1.5" width="165" height="41" rx="22" fill="none" stroke="url(#pillStroke)" stroke-width="1.6"/>
+
+  <g transform="translate(17, 12) scale(0.82)" fill="none" stroke="#a7eff1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="8" r="6"/>
+    <path d="M15.5 13.5 17 22l-5-3-5 3 1.5-8.5"/>
+  </g>
+  <text x="99.0" y="27" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, Ubuntu, sans-serif" font-size="14" font-weight="600" fill="#f2fbfc">GitHub Cert</text>
+</svg>

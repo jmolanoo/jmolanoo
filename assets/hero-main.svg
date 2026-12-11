@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="355" viewBox="0 0 1200 355" role="img" aria-label="Jairo Molano Salgado — Software Developer">
+  <defs>
+    <style>
+      .star-twinkle { animation: twinkle 3.6s ease-in-out infinite; }
+      .pill-float { animation: softFloat 5.5s ease-in-out infinite; }
+      .pill-pulse { animation: borderBreath 4.2s ease-in-out infinite; }
+      .border-shimmer { animation: shimmerRun 9s linear infinite; }
+      @keyframes twinkle {
+        0%, 100% { opacity: 0.25; }
+        50% { opacity: 0.95; }
+      }
+      @keyframes softFloat {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-2.5px); }
+      }
+      @keyframes borderBreath {
+        0%, 100% { opacity: 0.88; }
+        50% { opacity: 1; }
+      }
+      @keyframes shimmerRun {
+        0% { stroke-dashoffset: 900; opacity: 0.55; }
+        50% { opacity: 0.95; }
+        100% { stroke-dashoffset: 0; opacity: 0.55; }
+      }
+    </style>
+
+    <clipPath id="heroClip">
+      <rect x="1" y="1" width="1198" height="353" rx="24" ry="24"/>
+    </clipPath>
+
+    <filter id="auroraBlur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="68"/>
+    </filter>
+
+    <linearGradient id="heroBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#060d10"/>
+      <stop offset="55%" stop-color="#091317"/>
+      <stop offset="100%" stop-color="#061e24"/>
+    </linearGradient>
+
+    <linearGradient id="tealFlow" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00687a">
+        <animate attributeName="stop-color" values="#00687a;#1cabb0;#a7eff1;#00687a" dur="8s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="50%" stop-color="#1cabb0">
+        <animate attributeName="stop-color" values="#1cabb0;#a7eff1;#11676a;#1cabb0" dur="8s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="100%" stop-color="#a7eff1">
+        <animate attributeName="stop-color" values="#a7eff1;#00687a;#1cabb0;#a7eff1" dur="8s" repeatCount="indefinite"/>
+      </stop>
+    </linearGradient>
+
+    <pattern id="heroDots" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#11676a" opacity="0.35"/>
+    </pattern>
+  </defs>
+
+  <g clip-path="url(#heroClip)">
+    <rect width="1200" height="355" fill="url(#heroBg)"/>
+    <rect width="1200" height="355" fill="url(#heroDots)"/>
+
+    <!-- Orbes Aurora animados -->
+    <ellipse cx="220" cy="80" rx="260" ry="150" fill="#00687a" opacity="0.42" filter="url(#auroraBlur)">
+      <animate attributeName="cx" values="220;310;220" dur="11s" repeatCount="indefinite"/>
+      <animate attributeName="cy" values="80;120;80" dur="9s" repeatCount="indefinite"/>
+    </ellipse>
+    <ellipse cx="960" cy="95" rx="280" ry="160" fill="#1cabb0" opacity="0.28" filter="url(#auroraBlur)">
+      <animate attributeName="cx" values="960;860;960" dur="12s" repeatCount="indefinite"/>
+      <animate attributeName="cy" values="95;150;95" dur="10s" repeatCount="indefinite"/>
+    </ellipse>
+    <ellipse cx="600" cy="310" rx="340" ry="120" fill="#11676a" opacity="0.34" filter="url(#auroraBlur)">
+      <animate attributeName="rx" values="340;410;340" dur="9s" repeatCount="indefinite"/>
+    </ellipse>
+
+    <!-- Olas suaves en base -->
+    <path d="M 0 305 Q 300 278 600 305 T 1200 300 L 1200 355 L 0 355 Z" fill="#00687a" opacity="0.18">
+      <animate attributeName="d" dur="10s" repeatCount="indefinite"
+        values="M 0 305 Q 300 278 600 305 T 1200 300 L 1200 355 L 0 355 Z;
+                M 0 296 Q 300 322 600 296 T 1200 308 L 1200 355 L 0 355 Z;
+                M 0 305 Q 300 278 600 305 T 1200 300 L 1200 355 L 0 355 Z"/>
+    </path>
+
+    <circle class="star-twinkle" style="animation-delay:0s" cx="110" cy="62" r="1.8" fill="#a7eff1"/>
+  <circle class="star-twinkle" style="animation-delay:0.8s" cx="235" cy="95" r="1.3" fill="#a7eff1"/>
+  <circle class="star-twinkle" style="animation-delay:1.6s" cx="380" cy="48" r="1.5" fill="#a7eff1"/>
+  <circle class="star-twinkle" style="animation-delay:0.4s" cx="830" cy="56" r="1.6" fill="#a7eff1"/>
+  <circle class="star-twinkle" style="animation-delay:1.2s" cx="960" cy="108" r="1.4" fill="#a7eff1"/>
+  <circle class="star-twinkle" style="animation-delay:2.0s" cx="1085" cy="68" r="2.0" fill="#a7eff1"/>
+  <circle class="star-twinkle" style="animation-delay:1.4s" cx="160" cy="290" r="1.4" fill="#a7eff1"/>
+  <circle class="star-twinkle" style="animation-delay:0.6s" cx="1040" cy="296" r="1.7" fill="#a7eff1"/>
+  </g>
+
+  <!-- Marco interior + borde animado -->
+  <rect x="1" y="1" width="1198" height="353" rx="24" fill="none" stroke="#13343b" stroke-width="1.5"/>
+  <rect class="border-shimmer" x="1.5" y="1.5" width="1197" height="352" rx="24" fill="none" stroke="url(#tealFlow)" stroke-width="1.8" stroke-dasharray="220 680"/>
+
+  <!-- Contenido central (estilo Pag. 3) -->
+  <text x="530" y="64" font-family="ui-monospace, JetBrains Mono, Ubuntu Mono, monospace" font-size="14" font-weight="600" fill="#a7eff1">&gt; hello_world();</text>
+  <rect x="668" y="51" width="7" height="15" rx="2" fill="#a7eff1">
+    <animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/>
+  </rect>
+
+  <rect x="295" y="88" width="5" height="52" rx="2.5" fill="url(#tealFlow)"/>
+  <text x="610" y="128" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, Ubuntu, sans-serif" font-size="44" font-weight="800" letter-spacing="1.2" fill="#f2fbfc">JAIRO MOLANO SALGADO</text>
+
+  <text x="600" y="168" text-anchor="middle" font-family="ui-monospace, JetBrains Mono, Ubuntu Mono, monospace" font-size="14" font-weight="600" letter-spacing="2.4" fill="#9ecad0">SOFTWARE DEVELOPER  ·  FULL-STACK &amp; AI-NATIVE</text>
+
+  <line x1="350" y1="190" x2="850" y2="190" stroke="url(#tealFlow)" stroke-opacity="0.45" stroke-width="1.2"/>
+
+  <g transform="translate(271.5, 212)"><g class="pill-float" style="animation-delay:0.00s"><rect width="184" height="32" rx="16" fill="#0c1d23" fill-opacity="0.88" stroke="#1cabb0" stroke-opacity="0.55" stroke-width="1"/><g transform="translate(12, 8) scale(0.67)" fill="none" stroke="#a7eff1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></g><text x="105.0" y="20" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, Ubuntu, sans-serif" font-size="12" font-weight="600" fill="#f2fbfc">Backend Architecture</text></g></g><g transform="translate(467.5, 212)"><g class="pill-float" style="animation-delay:0.25s"><rect width="141" height="32" rx="16" fill="#0c1d23" fill-opacity="0.88" stroke="#1cabb0" stroke-opacity="0.55" stroke-width="1"/><g transform="translate(12, 8) scale(0.67)" fill="none" stroke="#a7eff1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v12H3zM8 21h8"/></g><text x="83.5" y="20" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, Ubuntu, sans-serif" font-size="12" font-weight="600" fill="#f2fbfc">Full-Stack Web</text></g></g><g transform="translate(620.5, 212)"><g class="pill-float" style="animation-delay:0.50s"><rect width="148" height="32" rx="16" fill="#0c1d23" fill-opacity="0.88" stroke="#1cabb0" stroke-opacity="0.55" stroke-width="1"/><g transform="translate(12, 8) scale(0.67)" fill="none" stroke="#a7eff1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M4.9 6.9l2.8 2.8M16.3 14.3l2.8 2.8M3 12h4M17 12h4"/></g><text x="87.0" y="20" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, Ubuntu, sans-serif" font-size="12" font-weight="600" fill="#f2fbfc">AI Agents &amp; MCP</text></g></g><g transform="translate(780.5, 212)"><g class="pill-float" style="animation-delay:0.75s"><rect width="148" height="32" rx="16" fill="#0c1d23" fill-opacity="0.88" stroke="#1cabb0" stroke-opacity="0.55" stroke-width="1"/><g transform="translate(12, 8) scale(0.67)" fill="none" stroke="#a7eff1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7c0-1.7 3.1-3 7-3s7 1.3 7 3v10c0 1.7-3.1 3-7 3s-7-1.3-7-3z"/></g><text x="87.0" y="20" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, Ubuntu, sans-serif" font-size="12" font-weight="600" fill="#f2fbfc">Database Design</text></g></g>
+  <g class="pill-pulse" style="animation-delay:0.00s" transform="translate(311.5, 260)"><rect width="77" height="30" rx="15" fill="#060d10" fill-opacity="0.82" stroke="#00687a" stroke-width="1.2"/><circle cx="13" cy="15" r="3" fill="#a7eff1"/><text x="47.5" y="19" text-anchor="middle" font-family="ui-monospace, JetBrains Mono, Ubuntu Mono, monospace" font-size="11.5" font-weight="600" fill="#a7eff1">Java 21</text></g><g class="pill-pulse" style="animation-delay:0.22s" transform="translate(398.5, 260)"><rect width="119" height="30" rx="15" fill="#060d10" fill-opacity="0.82" stroke="#00687a" stroke-width="1.2"/><circle cx="13" cy="15" r="3" fill="#a7eff1"/><text x="68.5" y="19" text-anchor="middle" font-family="ui-monospace, JetBrains Mono, Ubuntu Mono, monospace" font-size="11.5" font-weight="600" fill="#a7eff1">Spring Boot 3</text></g><g class="pill-pulse" style="animation-delay:0.44s" transform="translate(527.5, 260)"><rect width="84" height="30" rx="15" fill="#060d10" fill-opacity="0.82" stroke="#00687a" stroke-width="1.2"/><circle cx="13" cy="15" r="3" fill="#a7eff1"/><text x="51.0" y="19" text-anchor="middle" font-family="ui-monospace, JetBrains Mono, Ubuntu Mono, monospace" font-size="11.5" font-weight="600" fill="#a7eff1">React 19</text></g><g class="pill-pulse" style="animation-delay:0.66s" transform="translate(621.5, 260)"><rect width="77" height="30" rx="15" fill="#060d10" fill-opacity="0.82" stroke="#00687a" stroke-width="1.2"/><circle cx="13" cy="15" r="3" fill="#a7eff1"/><text x="47.5" y="19" text-anchor="middle" font-family="ui-monospace, JetBrains Mono, Ubuntu Mono, monospace" font-size="11.5" font-weight="600" fill="#a7eff1">Node.js</text></g><g class="pill-pulse" style="animation-delay:0.88s" transform="translate(708.5, 260)"><rect width="98" height="30" rx="15" fill="#060d10" fill-opacity="0.82" stroke="#00687a" stroke-width="1.2"/><circle cx="13" cy="15" r="3" fill="#a7eff1"/><text x="58.0" y="19" text-anchor="middle" font-family="ui-monospace, JetBrains Mono, Ubuntu Mono, monospace" font-size="11.5" font-weight="600" fill="#a7eff1">PostgreSQL</text></g><g class="pill-pulse" style="animation-delay:1.10s" transform="translate(816.5, 260)"><rect width="72" height="30" rx="15" fill="#060d10" fill-opacity="0.82" stroke="#00687a" stroke-width="1.2"/><circle cx="13" cy="15" r="3" fill="#a7eff1"/><text x="45.0" y="19" text-anchor="middle" font-family="ui-monospace, JetBrains Mono, Ubuntu Mono, monospace" font-size="11.5" font-weight="600" fill="#a7eff1">Docker</text></g>
+</svg>

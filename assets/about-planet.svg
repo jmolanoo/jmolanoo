@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="220" viewBox="0 0 220 220" role="img" aria-label="Animated Teal Orbital Planet">
+  <defs>
+    <style>
+      .planet-bob {
+        animation: bobbing 5s ease-in-out infinite;
+      }
+      @keyframes bobbing {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-7px); }
+      }
+    </style>
+
+    <filter id="planetGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="12" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <radialGradient id="sphereGrad" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#a7eff1"/>
+      <stop offset="38%" stop-color="#1cabb0"/>
+      <stop offset="78%" stop-color="#00687a"/>
+      <stop offset="100%" stop-color="#052b33"/>
+    </radialGradient>
+
+    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#a7eff1"/>
+      <stop offset="50%" stop-color="#1cabb0"/>
+      <stop offset="100%" stop-color="#00687a"/>
+    </linearGradient>
+
+    <clipPath id="frontRingClip">
+      <rect x="0" y="110" width="220" height="110"/>
+    </clipPath>
+  </defs>
+
+  <g class="planet-bob">
+    <!-- Halo exterior -->
+    <circle cx="110" cy="110" r="64" fill="#1cabb0" opacity="0.16" filter="url(#planetGlow)"/>
+
+    <!-- Mitad trasera del anillo -->
+    <g transform="rotate(-24 110 110)">
+      <ellipse cx="110" cy="110" rx="88" ry="26" fill="none" stroke="url(#ringGrad)" stroke-width="5" stroke-opacity="0.45"/>
+      <ellipse cx="110" cy="110" rx="74" ry="20" fill="none" stroke="#a7eff1" stroke-width="1.5" stroke-opacity="0.4" stroke-dasharray="8 6"/>
+    </g>
+
+    <!-- Esfera principal -->
+    <circle cx="110" cy="110" r="46" fill="url(#sphereGrad)" filter="url(#planetGlow)"/>
+    <!-- Bandas sutiles del planeta -->
+    <path d="M 70 96 Q 110 108 150 96" fill="none" stroke="#a7eff1" stroke-opacity="0.32" stroke-width="2.5"/>
+    <path d="M 67 118 Q 110 132 153 118" fill="none" stroke="#060d10" stroke-opacity="0.24" stroke-width="4"/>
+
+    <!-- Mitad delantera del anillo sobre la esfera -->
+    <g transform="rotate(-24 110 110)" clip-path="url(#frontRingClip)">
+      <ellipse cx="110" cy="110" rx="88" ry="26" fill="none" stroke="url(#ringGrad)" stroke-width="6"/>
+      <ellipse cx="110" cy="110" rx="74" ry="20" fill="none" stroke="#a7eff1" stroke-width="1.8" stroke-opacity="0.8"/>
+    </g>
+
+    <!-- Satelite orbital animado -->
+    <g transform="rotate(-24 110 110)">
+      <circle cx="198" cy="110" r="4.5" fill="#a7eff1">
+        <animate attributeName="cx" values="198;110;22;110;198" dur="7s" repeatCount="indefinite"/>
+        <animate attributeName="cy" values="110;136;110;84;110" dur="7s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="1;1;0.35;0.25;1" dur="7s" repeatCount="indefinite"/>
+      </circle>
+    </g>
+
+    <!-- Destellos -->
+    <circle cx="42" cy="48" r="2.2" fill="#a7eff1">
+      <animate attributeName="opacity" values="0.2;1;0.2" dur="2.6s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="176" cy="52" r="1.8" fill="#1cabb0">
+      <animate attributeName="opacity" values="0.9;0.2;0.9" dur="3.1s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="168" cy="176" r="2" fill="#a7eff1">
+      <animate attributeName="opacity" values="0.3;0.95;0.3" dur="2.8s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+</svg>
