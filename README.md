@@ -30,37 +30,63 @@ Combino el dominio práctico de flujos asistidos por **IA** (*agentes, skills y 
   </a>
 </p>
 
-<!-- ── Featured Projects (2x2 sin bordes animados, preview limpia y boton #a7eff1) ── -->
+<!-- ── Featured Projects (2x2 con GIFs en vivo, logo original, nombre y descripcion) ── -->
 ### Featured Projects
 
-<div align="center">
-  <a href="https://github.com/jmolanoo/tienda">
-    <img src="./assets/v7/project-tienda.svg" width="49%" alt="Tienda La Doña — E-Commerce &amp; Admin"/>
-  </a>
-  <a href="https://github.com/jmolanoo/Project-Mi-Salud">
-    <img src="./assets/v7/project-misalud.svg" width="49%" alt="Mi Salud — Clinical Multi-Role Platform"/>
-  </a>
-</div>
-
-<div align="center">
-  <a href="https://github.com/jmolanoo/flore_project">
-    <img src="./assets/v7/project-flore.svg" width="49%" alt="Flore — Bilingual Restaurant Platform"/>
-  </a>
-  <a href="https://github.com/jmolanoo/mi-salud-project">
-    <img src="./assets/v7/project-misalud-v2.svg" width="49%" alt="Mi Salud v2 — Docker Architecture"/>
-  </a>
-</div>
-
-<details>
-  <summary><b>Detalles técnicos &amp; diferenciación transparente (Código Propio vs. AI-Native)</b></summary>
-  <br/>
-  <ul>
-    <li><b>Tienda La Doña</b> (<i>Desarrollo independiente para cliente real</i>): plataforma e-commerce completa en <code>Java</code>, <code>Spring Boot</code> y <code>Spring Security</code> con 8 entidades JPA en <code>MySQL</code>, variantes dinámicas, panel admin y recuperación OTP por correo SMTP (<code>Spring Mail</code>).</li>
-    <li><b>Mi Salud v1</b> (<i>Ingeniería propia 100% desde cero</i>): 4 portales RBAC (Admin, Médico, Soporte, Paciente), <code>CustomAuthenticationFilter</code> / <code>Provider</code> en <code>Spring Security</code>, 7 controladores, reportes PDF con <code>JasperReports</code> e i18n (<code>ES/EN/PT</code>).</li>
-    <li><b>Flore Restaurant</b> (<i>Colaborativo equipo de 3 — Full-Stack JS</i>): 5 vistas públicas en <code>React</code> + <code>Tailwind CSS</code> + <code>i18next</code>, API REST en <code>Node/Express</code> + <code>MongoDB</code> con validación estricta <code>Zod</code> y cookies <code>JWT</code>.</li>
-    <li><b>Mi Salud v2 &amp; <a href="https://github.com/jmolanoo/sajona-core">SAJONA ADE</a></b> (<i>Arquitectura &amp; Dirección Agéntica con IA</i>): evolución desacoplada <code>React + Nginx</code> + <code>Spring Boot JWT</code> + <code>PostgreSQL</code> en <code>Docker Compose</code>, y documentación <code>Arquitectura 4+1</code> / PWA Offline-First.</li>
-  </ul>
-</details>
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://github.com/jmolanoo/CaseFlow">
+        <img src="https://raw.githubusercontent.com/jmolanoo/CaseFlow/main/docs/assets/demo.gif" width="100%" alt="CaseFlow — Plataforma Multi-Tenant de Mesas de Ayuda"/>
+      </a>
+      <br/><br/>
+      <a href="https://github.com/jmolanoo/CaseFlow">
+        <img src="./assets/logos/logo-caseflow.png" height="24" align="absmiddle" alt="CaseFlow logo"/>
+      </a>
+      &nbsp;<strong><a href="https://github.com/jmolanoo/CaseFlow">CaseFlow</a></strong>
+      <br/>
+      <sub>Plataforma multi-tenant de mesas de ayuda con acuerdos SLA reales, consola Split-View, bóveda BYOK universal para IA real, Google OAuth 2.0 y verificación OTP.</sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://github.com/jmolanoo/Project-Mi-Salud">
+        <img src="https://raw.githubusercontent.com/jmolanoo/Project-Mi-Salud/main/docs/assets/demo-principal.gif" width="100%" alt="Mi Salud — Portal Clínico Integral"/>
+      </a>
+      <br/><br/>
+      <a href="https://github.com/jmolanoo/Project-Mi-Salud">
+        <img src="./assets/logos/logo-misalud.png" height="24" align="absmiddle" alt="Mi Salud logo"/>
+      </a>
+      &nbsp;<strong><a href="https://github.com/jmolanoo/Project-Mi-Salud">Mi Salud</a></strong>
+      <br/>
+      <sub>Portal clínico integral con 4 portales por rol, agendamiento presencial y telemedicina, historia clínica electrónica SOAP, autorizaciones SLA y exportación PDF / HL7 FHIR.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://github.com/jmolanoo/supermarket">
+        <img src="https://raw.githubusercontent.com/jmolanoo/supermarket/main/docs/assets/demo-preview.gif" width="100%" alt="Supermarket — E-Commerce y Panel Analítico"/>
+      </a>
+      <br/><br/>
+      <a href="https://github.com/jmolanoo/supermarket">
+        <img src="./assets/logos/logo-supermarket.png" height="24" align="absmiddle" alt="Supermarket logo"/>
+      </a>
+      &nbsp;<strong><a href="https://github.com/jmolanoo/supermarket">Supermarket</a></strong>
+      <br/>
+      <sub>Plataforma e-commerce de supermercado con catálogo de 476 productos, búsqueda en vivo, carrito persistente, Google OAuth 2.0, pagos con Wompi Colombia y panel analítico.</sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://github.com/jmolanoo/flore_project">
+        <img src="https://raw.githubusercontent.com/jmolanoo/flore_project/main/docs/assets/demo.gif" width="100%" alt="Floré Brunch — Restaurante y Reservas"/>
+      </a>
+      <br/><br/>
+      <a href="https://github.com/jmolanoo/flore_project">
+        <img src="./assets/logos/logo-flore.png" height="24" align="absmiddle" alt="Floré Brunch logo"/>
+      </a>
+      &nbsp;<strong><a href="https://github.com/jmolanoo/flore_project">Floré Brunch</a></strong>
+      <br/>
+      <sub>Plataforma web bilingüe (ES/EN) para restaurante con menú interactivo, carrito con miniaturas, reservas inteligentes en 2 pasos, confirmación por WhatsApp Web y panel admin.</sub>
+    </td>
+  </tr>
+</table>
 
 <!-- ── Languages & Tools (alineado a la izquierda, 2 filas x 14 iconos al 100% ancho) ── -->
 ### Languages & Tools
