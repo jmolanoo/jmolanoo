@@ -7,7 +7,7 @@
 
 ### About Me
 
-**Software Engineer** enfocado en diseñar arquitecturas limpias, resolver problemas complejos y construir soluciones de software escalables de extremo a extremo, adaptándome con rapidez a distintos ecosistemas tecnológicos.
+**Full-Stack Software Developer** enfocado en diseñar arquitecturas limpias, resolver problemas complejos y construir soluciones de software escalables de extremo a extremo, adaptándome con rapidez a distintos ecosistemas tecnológicos.
 
 Combino el dominio práctico de flujos asistidos por **IA** (*agentes, skills y MCPs* con criterio técnico) junto con la integración directa de **Inteligencia Artificial** en los proyectos para automatizar procesos, optimizar flujos y elevar la calidad del producto.
 
