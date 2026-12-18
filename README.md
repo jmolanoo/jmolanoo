@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/v11/hero-main.svg" width="100%" alt="Jairo Molano — Software Engineering · Software Development · Problem Solving · AI Integration"/>
+  <picture><img src="./assets/v11/hero-main.svg" width="100%" alt="Jairo Molano — Software Engineering · Software Development · Problem Solving · AI Integration"/></picture>
 </p>
 
 <!-- ── About Me (botones LinkedIn y Portfolio apilados a la derecha) ── -->
@@ -14,34 +14,24 @@
 <!-- ── Featured Projects (2x2 cards redondeadas full-bleed con GIFs en vivo y borde inferior) ── -->
 ### Featured Projects
 
-<div align="center">
-  <a href="https://github.com/jmolanoo/Project-Mi-Salud" target="_blank" rel="noopener noreferrer">
-    <img src="./assets/v11/project-misalud.svg" width="49%" alt="Mi Salud — Portal Clínico Integral"/>
-  </a>
-  <a href="https://github.com/jmolanoo/CaseFlow" target="_blank" rel="noopener noreferrer">
-    <img src="./assets/v11/project-caseflow.svg" width="49%" alt="CaseFlow — Plataforma Multi-Tenant de Mesas de Ayuda"/>
-  </a>
-</div>
+<p align="center">
+  <a href="https://github.com/jmolanoo/Project-Mi-Salud" target="_blank" rel="noopener noreferrer"><img src="./assets/v11/project-misalud.svg" width="47%" alt="Mi Salud — Portal Clínico Integral"/></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://github.com/jmolanoo/CaseFlow" target="_blank" rel="noopener noreferrer"><img src="./assets/v11/project-caseflow.svg" width="47%" alt="CaseFlow — Plataforma Multi-Tenant de Mesas de Ayuda"/></a>
+</p>
 
-<div align="center">
-  <a href="https://github.com/jmolanoo/flore_project" target="_blank" rel="noopener noreferrer">
-    <img src="./assets/v11/project-flore.svg" width="49%" alt="Floré Brunch — Restaurante y Reservas"/>
-  </a>
-  <a href="https://github.com/jmolanoo/supermarket" target="_blank" rel="noopener noreferrer">
-    <img src="./assets/v11/project-supermarket.svg" width="49%" alt="Supermarket — E-Commerce y Panel Analítico"/>
-  </a>
-</div>
+<p align="center">
+  <a href="https://github.com/jmolanoo/flore_project" target="_blank" rel="noopener noreferrer"><img src="./assets/v11/project-flore.svg" width="47%" alt="Floré Brunch — Restaurante y Reservas"/></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://github.com/jmolanoo/supermarket" target="_blank" rel="noopener noreferrer"><img src="./assets/v11/project-supermarket.svg" width="47%" alt="Supermarket — E-Commerce y Panel Analítico"/></a>
+</p>
 
 <!-- ── Languages & Tools (alineado a la izquierda, 2 filas: 17 + 16 iconos al 100% ancho) ── -->
 ### Languages & Tools
 
 <p>
-  <img src="https://skillicons.dev/icons?i=java,ts,js,py,html,css,spring,hibernate,fastapi,react,vite,nodejs,express,tailwind,bootstrap,mysql,postgres,mongodb,sqlite,vitest,git,github,githubactions,docker,nginx,linux,bash,vscode,idea,postman,maven,npm,md&amp;perline=17&amp;theme=dark" width="100%" alt="Languages and Tools"/>
+  <picture><img src="https://skillicons.dev/icons?i=java,ts,js,py,html,css,spring,hibernate,fastapi,react,vite,nodejs,express,tailwind,bootstrap,mysql,postgres,mongodb,sqlite,vitest,git,github,githubactions,docker,nginx,linux,bash,vscode,idea,postman,maven,npm,md&amp;perline=17&amp;theme=dark" width="100%" alt="Languages and Tools"/></picture>
 </p>
 
 <!-- ── Main Tech Stack Card (editorial monocromatica con mesh sobrio y acento aqua sutil) ── -->
 <p align="center">
-  <img src="./assets/v11/stack-showcase.svg" width="100%" alt="Main Tech Stack"/>
+  <picture><img src="./assets/v11/stack-showcase.svg" width="100%" alt="Main Tech Stack"/></picture>
 </p>
 
 <p align="center">
