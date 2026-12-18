@@ -29,7 +29,7 @@ C_BORDER = "#13343b"
 
 ROOT = Path("/home/molano/Perfil_Profesional/GitHub/jmolanoo")
 ASSETS = ROOT / "assets" / "v7"
-CARDS_DIR = ROOT / "assets" / "v8"
+CARDS_DIR = ROOT / "assets" / "v9"
 PREVIEWS = ROOT / "assets" / "previews"
 LOGOS = ROOT / "assets" / "logos"
 
@@ -445,15 +445,13 @@ def build_social_pill(
 def build_project_card(
     card_key: str,
     title: str,
-    category: str,
     desc_lines: Tuple[str, str],
     tags: List[str],
-    repo_handle: str,
     gif_file: Path,
     logo_file: Path,
 ) -> str:
-    """Tarjeta de proyecto redondeada (v8) con GIF en vivo, logo oficial y estetica teal/aqua."""
-    w, h, r = 580, 504, 22
+    """Tarjeta de proyecto minimalista redondeada (v9) con GIF en vivo, logo libre y estetica teal/aqua."""
+    w, h, r = 580, 468, 22
     if not gif_file.exists():
         raise FileNotFoundError(f"GIF requerido no encontrado: {gif_file}")
     if not logo_file.exists():
@@ -465,17 +463,12 @@ def build_project_card(
     logo_uri = f"data:image/png;base64,{logo_b64}"
 
     safe_title = html.escape(title, quote=True)
-    safe_cat = html.escape(category, quote=True)
     safe_line1 = html.escape(desc_lines[0], quote=True)
     safe_line2 = html.escape(desc_lines[1], quote=True)
-    safe_handle = html.escape(repo_handle, quote=True)
-
-    cat_w = int(len(category) * 6.4 + 22)
-    cat_x = 560 - cat_w
 
     # Pills rx=7 con shimmer
     tag_x = 20
-    tag_y = 419
+    tag_y = 421
     tags_svg: List[str] = []
     for tidx, t in enumerate(tags):
         tw = est_w(t, 7.0) + 22
@@ -540,43 +533,21 @@ def build_project_card(
       <image href="{gif_uri}" x="14" y="14" width="552" height="302" preserveAspectRatio="xMidYMid slice"/>
     </g>
     <rect x="14" y="14" width="552" height="302" rx="14" fill="none" stroke="{C_CYAN}" stroke-opacity="0.34" stroke-width="1"/>
-
-    <!-- Badge LIVE superior derecho -->
-    <rect x="498" y="24" width="56" height="22" rx="11" fill="{C_VOID}" fill-opacity="0.78" stroke="{C_AQUA}" stroke-opacity="0.45" stroke-width="1"/>
-    <circle cx="511" cy="35" r="3" fill="{C_AQUA}">
-      <animate attributeName="opacity" values="1;0.35;1" dur="1.8s" repeatCount="indefinite"/>
-    </circle>
-    <text x="533" y="38.5" text-anchor="middle" font-family="ui-monospace, JetBrains Mono, monospace" font-size="9.5" font-weight="700" letter-spacing="0.6" fill="{C_TEXT}">LIVE</text>
   </g>
 
   <!-- Borde doble estatico acorde a v7 -->
   <rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="{r}" fill="none" stroke="{C_BORDER}" stroke-width="1.5"/>
   <rect x="1.5" y="1.5" width="{w - 3}" height="{h - 3}" rx="{r}" fill="none" stroke="{C_CYAN}" stroke-opacity="0.28" stroke-width="1"/>
 
-  <!-- Fila de encabezado: logo glass + titulo + categoria -->
-  <rect x="20" y="330" width="36" height="36" rx="10" fill="{C_PILL}" stroke="{C_CYAN}" stroke-opacity="0.45" stroke-width="1"/>
-  <image href="{logo_uri}" x="26" y="336" width="24" height="24" preserveAspectRatio="xMidYMid meet"/>
-  <text x="68" y="355" font-family="-apple-system, BlinkMacSystemFont, Inter, Ubuntu, sans-serif" font-size="21" font-weight="800" fill="{C_TEXT}">{safe_title}</text>
-
-  <rect x="{cat_x}" y="337" width="{cat_w}" height="22" rx="11" fill="{C_PILL}" stroke="{C_BORDER}" stroke-width="1"/>
-  <text x="{cat_x + cat_w / 2:.1f}" y="351.3" text-anchor="middle" font-family="ui-monospace, JetBrains Mono, monospace" font-size="9.8" font-weight="600" fill="{C_MUTED}">{safe_cat}</text>
+  <!-- Fila de encabezado minimalista: logo libre + titulo -->
+  <image href="{logo_uri}" x="20" y="332" width="34" height="34" preserveAspectRatio="xMidYMid meet"/>
+  <text x="66" y="357" font-family="-apple-system, BlinkMacSystemFont, Inter, Ubuntu, sans-serif" font-size="22" font-weight="800" fill="{C_TEXT}">{safe_title}</text>
 
   <!-- Descripcion limpia de 2 lineas -->
-  <text x="20" y="385" font-family="-apple-system, BlinkMacSystemFont, Inter, Ubuntu, sans-serif" font-size="12.5" font-weight="500" fill="{C_MUTED}">{safe_line1}</text>
-  <text x="20" y="403" font-family="-apple-system, BlinkMacSystemFont, Inter, Ubuntu, sans-serif" font-size="12.5" font-weight="500" fill="{C_MUTED}">{safe_line2}</text>
+  <text x="20" y="386" font-family="-apple-system, BlinkMacSystemFont, Inter, Ubuntu, sans-serif" font-size="12.8" font-weight="500" fill="{C_MUTED}">{safe_line1}</text>
+  <text x="20" y="405" font-family="-apple-system, BlinkMacSystemFont, Inter, Ubuntu, sans-serif" font-size="12.8" font-weight="500" fill="{C_MUTED}">{safe_line2}</text>
 
   {''.join(tags_svg)}
-
-  <!-- Fila inferior de accion -->
-  <rect x="20" y="456" width="172" height="34" rx="10" fill="{C_AQUA}"/>
-  <text x="106" y="477" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, Ubuntu, sans-serif" font-size="12.5" font-weight="700" fill="{C_VOID}">View Repository  ↗</text>
-
-  <text x="480" y="477" text-anchor="end" font-family="ui-monospace, JetBrains Mono, monospace" font-size="11" font-weight="500" fill="#6ea3aa">{safe_handle}</text>
-
-  <rect x="492" y="458" width="30" height="30" rx="8" fill="{C_PILL}" stroke="{C_BORDER}" stroke-width="1"/>
-  <text x="507" y="477" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="{C_MUTED}">&lt;/&gt;</text>
-  <rect x="530" y="458" width="30" height="30" rx="8" fill="{C_PILL}" stroke="{C_AQUA}" stroke-opacity="0.65" stroke-width="1"/>
-  <text x="545" y="477" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="{C_AQUA}">↗</text>
 </svg>
 '''
 
@@ -815,13 +786,11 @@ def main() -> None:
             "project-misalud.svg",
             "misalud",
             "Mi Salud",
-            "HEALTHCARE · RBAC",
             (
                 "Portal clínico integral con 4 portales por rol, telemedicina y agenda.",
                 "Historia clínica SOAP, autorizaciones SLA y exportación PDF / HL7 FHIR.",
             ),
             ["React + TS", "Spring Boot", "MySQL", "HL7 FHIR"],
-            "jmolanoo/Project-Mi-Salud",
             PREVIEWS / "demo-misalud.gif",
             LOGOS / "logo-misalud.png",
         ),
@@ -829,13 +798,11 @@ def main() -> None:
             "project-caseflow.svg",
             "caseflow",
             "CaseFlow",
-            "SAAS · AI BYOK",
             (
                 "Plataforma multi-tenant de mesas de ayuda con SLA reales y Split-View.",
                 "Bóveda BYOK universal para IA real, Google OAuth 2.0 y verificación OTP.",
             ),
             ["React + TS", "FastAPI", "AI BYOK", "Docker"],
-            "jmolanoo/CaseFlow",
             PREVIEWS / "demo-caseflow.gif",
             LOGOS / "logo-caseflow.png",
         ),
@@ -843,13 +810,11 @@ def main() -> None:
             "project-flore.svg",
             "flore",
             "Floré Brunch",
-            "RESTAURANT · ES/EN",
             (
                 "Web bilingüe (ES/EN) para restaurante con menú interactivo y carrito.",
                 "Reservas inteligentes en 2 pasos, WhatsApp Web y panel administrativo.",
             ),
             ["React 19", "Node.js", "MongoDB", "Docker"],
-            "jmolanoo/flore_project",
             PREVIEWS / "demo-flore.gif",
             LOGOS / "logo-flore.png",
         ),
@@ -857,24 +822,22 @@ def main() -> None:
             "project-supermarket.svg",
             "supermarket",
             "Supermarket",
-            "E-COMMERCE · WOMPI",
             (
                 "E-commerce con catálogo de 476 productos, búsqueda en vivo y carrito.",
                 "Google OAuth 2.0, pagos con Wompi Colombia y panel analítico.",
             ),
             ["React 19", "Spring Boot", "MySQL", "Wompi"],
-            "jmolanoo/supermarket",
             PREVIEWS / "demo-supermarket.gif",
             LOGOS / "logo-supermarket.png",
         ),
     ]
-    for fname, ckey, ttl, cat, desc, tags, handle, gif_f, logo_f in cards_spec:
+    for fname, ckey, ttl, desc, tags, gif_f, logo_f in cards_spec:
         (CARDS_DIR / fname).write_text(
-            build_project_card(ckey, ttl, cat, desc, tags, handle, gif_f, logo_f),
+            build_project_card(ckey, ttl, desc, tags, gif_f, logo_f),
             encoding="utf-8",
         )
 
-    print("Generated v7 core assets in", ASSETS, "and 4 v8 project cards in", CARDS_DIR)
+    print("Generated v7 core assets in", ASSETS, "and 4 v9 project cards in", CARDS_DIR)
 
 
 if __name__ == "__main__":

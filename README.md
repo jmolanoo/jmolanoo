@@ -35,19 +35,19 @@ Combino el dominio práctico de flujos asistidos por **IA** (*agentes, skills y 
 
 <div align="center">
   <a href="https://github.com/jmolanoo/Project-Mi-Salud">
-    <img src="./assets/v8/project-misalud.svg" width="49%" alt="Mi Salud — Portal Clínico Integral"/>
+    <img src="./assets/v9/project-misalud.svg" width="49%" alt="Mi Salud — Portal Clínico Integral"/>
   </a>
   <a href="https://github.com/jmolanoo/CaseFlow">
-    <img src="./assets/v8/project-caseflow.svg" width="49%" alt="CaseFlow — Plataforma Multi-Tenant de Mesas de Ayuda"/>
+    <img src="./assets/v9/project-caseflow.svg" width="49%" alt="CaseFlow — Plataforma Multi-Tenant de Mesas de Ayuda"/>
   </a>
 </div>
 
 <div align="center">
   <a href="https://github.com/jmolanoo/flore_project">
-    <img src="./assets/v8/project-flore.svg" width="49%" alt="Floré Brunch — Restaurante y Reservas"/>
+    <img src="./assets/v9/project-flore.svg" width="49%" alt="Floré Brunch — Restaurante y Reservas"/>
   </a>
   <a href="https://github.com/jmolanoo/supermarket">
-    <img src="./assets/v8/project-supermarket.svg" width="49%" alt="Supermarket — E-Commerce y Panel Analítico"/>
+    <img src="./assets/v9/project-supermarket.svg" width="49%" alt="Supermarket — E-Commerce y Panel Analítico"/>
   </a>
 </div>
 
