@@ -15,17 +15,17 @@ Combino el dominio práctico de flujos asistidos por **IA** (*agentes, skills y 
 
 <!-- ── Pills redondeadas de redes y credenciales con logos oficiales ── -->
 <p align="center">
-  <a href="https://www.linkedin.com/in/jairo-molano-salgado-455987455/">
+  <a href="https://www.linkedin.com/in/jairo-molano/" target="_blank" rel="noopener noreferrer">
     <img src="./assets/v7/pill-linkedin.svg" height="42" alt="LinkedIn"/>
   </a>&nbsp;
-  <a href="mailto:lulucas0228@gmail.com">
+  <a href="mailto:lulucas0228@gmail.com" target="_blank" rel="noopener noreferrer">
     <img src="./assets/v7/pill-email.svg" height="42" alt="Email"/>
   </a>&nbsp;
   <!-- TODO: actualizar href con URL final del portafolio web cuando se despliegue -->
-  <a href="https://github.com/jmolanoo#featured-projects">
+  <a href="https://github.com/jmolanoo#featured-projects" target="_blank" rel="noopener noreferrer">
     <img src="./assets/v7/pill-portfolio.svg" height="42" alt="Portfolio"/>
   </a>&nbsp;
-  <a href="https://github.com/jmolanoo?tab=repositories">
+  <a href="https://github.com/jmolanoo?tab=repositories" target="_blank" rel="noopener noreferrer">
     <img src="./assets/v7/pill-repos.svg" height="42" alt="GitHub"/>
   </a>
 </p>
@@ -34,19 +34,19 @@ Combino el dominio práctico de flujos asistidos por **IA** (*agentes, skills y 
 ### Featured Projects
 
 <div align="center">
-  <a href="https://github.com/jmolanoo/Project-Mi-Salud">
+  <a href="https://github.com/jmolanoo/Project-Mi-Salud" target="_blank" rel="noopener noreferrer">
     <img src="./assets/v9/project-misalud.svg" width="49%" alt="Mi Salud — Portal Clínico Integral"/>
   </a>
-  <a href="https://github.com/jmolanoo/CaseFlow">
+  <a href="https://github.com/jmolanoo/CaseFlow" target="_blank" rel="noopener noreferrer">
     <img src="./assets/v9/project-caseflow.svg" width="49%" alt="CaseFlow — Plataforma Multi-Tenant de Mesas de Ayuda"/>
   </a>
 </div>
 
 <div align="center">
-  <a href="https://github.com/jmolanoo/flore_project">
+  <a href="https://github.com/jmolanoo/flore_project" target="_blank" rel="noopener noreferrer">
     <img src="./assets/v9/project-flore.svg" width="49%" alt="Floré Brunch — Restaurante y Reservas"/>
   </a>
-  <a href="https://github.com/jmolanoo/supermarket">
+  <a href="https://github.com/jmolanoo/supermarket" target="_blank" rel="noopener noreferrer">
     <img src="./assets/v9/project-supermarket.svg" width="49%" alt="Supermarket — E-Commerce y Panel Analítico"/>
   </a>
 </div>
@@ -66,7 +66,7 @@ Combino el dominio práctico de flujos asistidos por **IA** (*agentes, skills y 
 <p align="center">
   <sub>
     <b>Certificaciones verificadas:</b>
-    <a href="https://www.credly.com/go/IyW6zl7P">GitHub Foundations (Credly)</a> &bull;
+    <a href="https://www.credly.com/go/IyW6zl7P" target="_blank" rel="noopener noreferrer">GitHub Foundations (Credly)</a> &bull;
     Scrum Fundamentals Certified SFC&trade; (ID <code>1078126</code>) &bull;
     Disponible remoto / Neiva, Colombia
   </sub>
