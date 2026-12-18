@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generador de todos los assets SVG animados y redondeados para jmolanoo/jmolanoo (v6).
+"""Generador de todos los assets SVG animados y redondeados para jmolanoo/jmolanoo (v10).
 
 Paleta maestra:
   - Deep Ocean Teal : #00687a
@@ -27,9 +27,11 @@ C_TEXT = "#f2fbfc"
 C_MUTED = "#9ecad0"
 C_BORDER = "#13343b"
 
+FONT_SANS = "'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Ubuntu, sans-serif"
+
 ROOT = Path("/home/molano/Perfil_Profesional/GitHub/jmolanoo")
-ASSETS = ROOT / "assets" / "v7"
-CARDS_DIR = ROOT / "assets" / "v9"
+ASSETS = ROOT / "assets" / "v10"
+CARDS_DIR = ASSETS
 PREVIEWS = ROOT / "assets" / "previews"
 LOGOS = ROOT / "assets" / "logos"
 
@@ -80,44 +82,20 @@ def render_shimmer_pill(
     )
 
 
-def build_pixel_terminal(x: int, y: int) -> str:
-    """Simbolo de terminal pixel-art (>_ en ventana compacta, ~38x34px)."""
-    u = 3  # 13x11 celdas = 39x33 px
-    cells: List[Tuple[int, int, int, int, str]] = [
-        # Marco ventana pixel-art
-        (1, 0, 11, 1, C_CYAN),
-        (0, 1, 1, 9, C_CYAN),
-        (12, 1, 1, 9, C_CYAN),
-        (1, 10, 11, 1, C_CYAN),
-        # Fondo oscuro interno + barra superior
-        (1, 1, 11, 9, C_VOID),
-        (1, 1, 11, 2, "#0d2b33"),
-        (2, 1, 1, 1, C_AQUA),
-        (4, 1, 1, 1, C_CYAN),
-        # Simbolo ">" en pixel-art
-        (2, 4, 1, 1, C_AQUA),
-        (3, 5, 1, 1, C_AQUA),
-        (4, 6, 1, 1, "#ffffff"),
-        (3, 7, 1, 1, C_AQUA),
-        (2, 8, 1, 1, C_AQUA),
-        # Simbolo "_" parpadeante en pixel-art
-    ]
-    rects = "\n    ".join(
-        f'<rect x="{cx * u}" y="{cy * u}" width="{cw * u}" height="{ch * u}" fill="{col}"/>'
-        for cx, cy, cw, ch, col in cells
-    )
+def build_flat_terminal(x: int, y: int) -> str:
+    """Simbolo de terminal plano (chevron > y linea _ parpadeante, sin recuadro)."""
     return (
-        f'<g transform="translate({x}, {y})" shape-rendering="crispEdges">\n'
-        f'    {rects}\n'
-        f'    <rect x="{6 * u}" y="{8 * u}" width="{4 * u}" height="{u}" fill="{C_AQUA}">\n'
-        f'      <animate attributeName="opacity" values="1;0.15;1" dur="1.1s" calcMode="discrete" repeatCount="indefinite"/>\n'
-        f'    </rect>\n'
+        f'<g transform="translate({x}, {y})">\n'
+        f'    <path d="M 4 5 L 18 16.5 L 4 28" fill="none" stroke="{C_AQUA}" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>\n'
+        f'    <line x1="22" y1="28" x2="38" y2="28" stroke="{C_AQUA}" stroke-width="4.2" stroke-linecap="round">\n'
+        f'      <animate attributeName="opacity" values="1;1;0.15;0.15;1" keyTimes="0;0.45;0.5;0.95;1" dur="1.2s" repeatCount="indefinite"/>\n'
+        f'    </line>\n'
         f'</g>'
     )
 
 
 def build_hero_main() -> str:
-    w, h, r = 1200, 355, 22
+    w, h, r = 1200, 290, 22
     gif_file = PREVIEWS / "fondo-espacial.gif"
     if not gif_file.exists():
         raise FileNotFoundError(f"GIF de fondo no encontrado: {gif_file}")
@@ -132,9 +110,9 @@ def build_hero_main() -> str:
         ("Problem Solving", "M9.5 19h5M10 22h4M12 3a6 6 0 0 0-3.5 10.9c.7.6 1 1.3 1 2.1h5c0-.8.3-1.5 1-2.1A6 6 0 0 0 12 3z"),
     ]
     bar_w = 888
-    bar_h = 38
+    bar_h = 40
     bar_x = (w - bar_w) / 2.0
-    bar_y = 190
+    bar_y = 188
     seg_w = bar_w / len(specs)
 
     spec_items_svg: List[str] = []
@@ -147,18 +125,18 @@ def build_hero_main() -> str:
         tx = ix + icon_w + 6 + est_txt_w / 2.0
 
         spec_items_svg.append(
-            f'<g transform="translate({ix:.1f}, 11) scale(0.67)" fill="none" stroke="{C_AQUA}" '
+            f'<g transform="translate({ix:.1f}, 12) scale(0.67)" fill="none" stroke="{C_AQUA}" '
             f'stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{icon_d}"/></g>'
         )
         spec_items_svg.append(
-            f'<text x="{tx:.1f}" y="23.5" text-anchor="middle" '
-            f'font-family="-apple-system, BlinkMacSystemFont, Inter, Ubuntu, sans-serif" '
-            f'font-size="12.2" font-weight="600" fill="{C_TEXT}">{html.escape(label, quote=True)}</text>'
+            f'<text x="{tx:.1f}" y="24.5" text-anchor="middle" '
+            f'font-family="{FONT_SANS}" '
+            f'font-size="12.4" font-weight="600" fill="{C_TEXT}">{html.escape(label, quote=True)}</text>'
         )
         if idx < len(specs) - 1:
             dx = seg_w * (idx + 1)
             spec_items_svg.append(
-                f'<line x1="{dx:.1f}" y1="9" x2="{dx:.1f}" y2="{bar_h - 9}" '
+                f'<line x1="{dx:.1f}" y1="9" x2="{dx:.1f}" y2="31" '
                 f'stroke="{C_CYAN}" stroke-opacity="0.45" stroke-width="1.2"/>'
             )
 
@@ -180,37 +158,7 @@ def build_hero_main() -> str:
     {''.join(spec_items_svg)}
   </g>'''
 
-    # Pills inferiores (rx=7 de v4, sin punto/vineta, con shimmer)
-    tech_pills = ["Java", "Spring Boot", "React", "Node.js", "Databases", "Docker"]
-    tech_items: List[Tuple[str, int]] = [(t, est_w(t, 7.5) + 28) for t in tech_pills]
-    gap2 = 12
-    total_w2 = sum(item[1] for item in tech_items) + gap2 * (len(tech_items) - 1)
-    tx = (w - total_w2) / 2.0
-    tech_svg: List[str] = []
-    for idx, (lbl, pw) in enumerate(tech_items):
-        tech_svg.append(
-            render_shimmer_pill(
-                clip_id=f"heroTechClip_{idx}",
-                x=tx,
-                y=248,
-                pw=pw,
-                ph=33,
-                rx=7,
-                fill=C_VOID,
-                fill_opacity="0.82",
-                stroke=C_CYAN,
-                stroke_opacity="0.68",
-                text=lbl,
-                font_family="ui-monospace, JetBrains Mono, Ubuntu Mono, monospace",
-                font_size="12",
-                text_color=C_AQUA,
-                delay=f"{idx * 0.45:.2f}s",
-                dur="4.4s",
-            )
-        )
-        tx += pw + gap2
-
-    terminal_svg = build_pixel_terminal(384, 72)
+    terminal_svg = build_flat_terminal(418, 70)
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Jairo Molano — Software Engineering · Software Development">
   <defs>
@@ -226,6 +174,10 @@ def build_hero_main() -> str:
     <clipPath id="heroClip">
       <rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="{r}" ry="{r}"/>
     </clipPath>
+
+    <filter id="heroBgBlur" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="3.5" edgeMode="duplicate"/>
+    </filter>
 
     <!-- Scrim suavizado para dejar el fondo espacial ligeramente mas claro -->
     <linearGradient id="heroScrim" x1="0%" y1="0%" x2="0%" y2="100%">
@@ -253,7 +205,7 @@ def build_hero_main() -> str:
   </defs>
 
   <g clip-path="url(#heroClip)">
-    <image href="{gif_uri}" x="0" y="0" width="{w}" height="{h}" preserveAspectRatio="xMidYMid slice"/>
+    <image href="{gif_uri}" x="-16" y="-16" width="{w + 32}" height="{h + 32}" preserveAspectRatio="xMidYMid slice" filter="url(#heroBgBlur)"/>
     <rect width="{w}" height="{h}" fill="url(#heroScrim)"/>
     <rect width="{w}" height="{h}" fill="url(#centerReadability)"/>
   </g>
@@ -261,131 +213,15 @@ def build_hero_main() -> str:
   <rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="{r}" fill="none" stroke="{C_BORDER}" stroke-width="1.5"/>
   <rect class="border-shimmer" x="1.5" y="1.5" width="{w - 3}" height="{h - 3}" rx="{r}" fill="none" stroke="url(#tealFlow)" stroke-width="1.8" stroke-dasharray="220 680"/>
 
-  <!-- Terminal pixel-art + Titulo principal centrado -->
+  <!-- Simbolo terminal plano + Titulo principal centrado -->
   {terminal_svg}
-  <text x="450" y="104" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Inter, Ubuntu, sans-serif" font-size="48" font-weight="800" letter-spacing="0.4" fill="{C_TEXT}">Jairo Molano</text>
+  <text x="474" y="104" text-anchor="start" font-family="{FONT_SANS}" font-size="48" font-weight="800" letter-spacing="0.4" fill="{C_TEXT}">Jairo Molano</text>
 
-  <text x="600" y="144" text-anchor="middle" font-family="ui-monospace, JetBrains Mono, Ubuntu Mono, monospace" font-size="13.5" font-weight="600" letter-spacing="1.2" fill="{C_AQUA}">Software Engineering  ·  Software Development  ·  Problem Solving  ·  AI Integration</text>
+  <text x="600" y="142" text-anchor="middle" font-family="{FONT_SANS}" font-size="14" font-weight="600" letter-spacing="0.8" fill="{C_AQUA}">Software Engineering  ·  Software Development  ·  Problem Solving  ·  AI Integration</text>
 
-  <line x1="280" y1="168" x2="920" y2="168" stroke="url(#tealFlow)" stroke-opacity="0.55" stroke-width="1.2"/>
+  <line x1="280" y1="166" x2="920" y2="166" stroke="url(#tealFlow)" stroke-opacity="0.55" stroke-width="1.2"/>
 
   {unified_spec_bar}
-  {''.join(tech_svg)}
-</svg>
-'''
-
-
-def build_about_planet() -> str:
-    """Planeta pixel-art animado con fondo transparente en paleta del GIF espacial."""
-    pal: Dict[str, str] = {
-        "D": "#0d2530",
-        "T": "#13505b",
-        "C": "#1c7c8c",
-        "B": "#2c99a8",
-        "M": "#4cb89f",
-        "G": "#64d2b4",
-        "A": "#a7eff1",
-        "L": "#e0fbfc",
-    }
-
-    cx, cy, rad = 13.5, 13.5, 6.2
-    ring_back: List[Tuple[int, int, str]] = []
-    ring_front: List[Tuple[int, int, str]] = []
-    for gx in range(3, 25):
-        for gy in range(4, 24):
-            dx = gx - cx
-            dy = gy - cy
-            rx_rot = dx * 0.91 - dy * 0.41
-            ry_rot = dx * 0.41 + dy * 0.91
-            ell = (rx_rot / 10.6) ** 2 + (ry_rot / 2.7) ** 2
-            in_sphere = (dx * dx + dy * dy) <= (rad * rad)
-            if 0.66 <= ell <= 1.18:
-                col = "L" if rx_rot < -3 else ("A" if ell < 0.92 else ("M" if rx_rot < 4 else "C"))
-                if ry_rot < 0 and in_sphere:
-                    continue
-                if ry_rot < 0:
-                    ring_back.append((gx, gy, col))
-                else:
-                    ring_front.append((gx, gy, col))
-
-    sphere_pixels: List[Tuple[int, int, str]] = []
-    for gx in range(6, 22):
-        for gy in range(6, 22):
-            dx = gx - cx
-            dy = gy - cy
-            dist2 = dx * dx + dy * dy
-            if dist2 <= rad * rad:
-                light = -dx * 0.55 - dy * 0.65
-                band = (gx + gy * 2) % 5 == 0
-                if dist2 > (rad - 0.95) ** 2 and dx + dy > 2:
-                    col = "D"
-                elif light > 4.2:
-                    col = "L"
-                elif light > 2.2:
-                    col = "A" if not band else "G"
-                elif light > 0.2:
-                    col = "G" if band else "M"
-                elif light > -2.0:
-                    col = "B" if not band else "C"
-                elif light > -4.0:
-                    col = "C" if not band else "T"
-                else:
-                    col = "T" if dist2 < (rad - 1.2) ** 2 else "D"
-                sphere_pixels.append((gx, gy, col))
-
-    px_size = 7
-    ox, oy = 14, 14
-
-    def to_rects(plist: List[Tuple[int, int, str]]) -> str:
-        return "\n    ".join(
-            f'<rect x="{ox + gx * px_size}" y="{oy + gy * px_size}" width="{px_size}" height="{px_size}" fill="{pal[c]}"/>'
-            for gx, gy, c in plist
-        )
-
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="224" height="224" viewBox="0 0 224 224" shape-rendering="crispEdges" role="img" aria-label="Pixel Art Animated Space Planet">
-  <defs>
-    <style>
-      .planet-bob {{ animation: pxBob 4.8s steps(6, end) infinite; }}
-      .px-star-a {{ animation: pxTwinkle 2.4s steps(3, end) infinite; }}
-      .px-star-b {{ animation: pxTwinkle 3.1s steps(3, end) infinite 0.9s; }}
-      @keyframes pxBob {{
-        0%, 100% {{ transform: translateY(0px); }}
-        50% {{ transform: translateY(-6px); }}
-      }}
-      @keyframes pxTwinkle {{
-        0%, 100% {{ opacity: 0.25; }}
-        50% {{ opacity: 1; }}
-      }}
-    </style>
-  </defs>
-
-  <g class="planet-bob">
-    {to_rects(ring_back)}
-    {to_rects(sphere_pixels)}
-    {to_rects(ring_front)}
-
-    <g class="px-star-a" fill="#e0fbfc">
-      <rect x="35" y="42" width="5" height="5"/>
-      <rect x="30" y="47" width="5" height="5"/>
-      <rect x="35" y="47" width="5" height="5" fill="#f4f9d8"/>
-      <rect x="40" y="47" width="5" height="5"/>
-      <rect x="35" y="52" width="5" height="5"/>
-    </g>
-    <g class="px-star-b" fill="#a7eff1">
-      <rect x="176" y="48" width="5" height="5"/>
-      <rect x="171" y="53" width="5" height="5"/>
-      <rect x="176" y="53" width="5" height="5" fill="#e0fbfc"/>
-      <rect x="181" y="53" width="5" height="5"/>
-      <rect x="176" y="58" width="5" height="5"/>
-    </g>
-
-    <g>
-      <rect x="28" y="156" width="10" height="10" fill="#a7eff1"/>
-      <rect x="30" y="158" width="4" height="4" fill="#e0fbfc"/>
-      <animateTransform attributeName="transform" type="translate"
-        values="0 0;142 -96;0 0" dur="8s" calcMode="discrete" repeatCount="indefinite"/>
-    </g>
-  </g>
 </svg>
 '''
 
@@ -397,12 +233,15 @@ def build_social_pill(
     logo_svg: str,
     width: int,
     delay: str,
+    y_offset: int = 1,
+    canvas_h: int = 46,
 ) -> str:
-    """Pill bien redondeada en capsula (rx=22) con logo oficial original a color + shimmer."""
-    h = 44
-    r = 22
+    """Pill bien redondeada en capsula (rx=21) con logo oficial original a color + shimmer."""
+    pill_w = width - 4
+    pill_h = 44
+    r = 21
     safe = html.escape(label, quote=True)
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{h}" viewBox="0 0 {width} {h}" role="img" aria-label="{safe}">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{canvas_h}" viewBox="0 0 {width} {canvas_h}" role="img" aria-label="{safe}">
   <defs>
     <style>
       .pill-border {{ animation: pillShimmer 4.5s ease-in-out infinite; animation-delay: {delay}; }}
@@ -412,32 +251,34 @@ def build_social_pill(
       }}
     </style>
     <clipPath id="{clip_id}">
-      <rect x="1.5" y="1.5" width="{width - 3}" height="{h - 3}" rx="{r}" ry="{r}"/>
+      <rect x="0" y="0" width="{pill_w}" height="{pill_h}" rx="{r}" ry="{r}"/>
     </clipPath>
-    <radialGradient id="pillGlow" cx="16%" cy="50%" r="65%">
+    <radialGradient id="pillGlow_{clip_id}" cx="16%" cy="50%" r="65%">
       <stop offset="0%" stop-color="{brand_glow}" stop-opacity="0.34"/>
       <stop offset="100%" stop-color="{C_TEAL}" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="pillStroke" x1="0%" y1="0%" x2="100%" y2="0%">
+    <linearGradient id="pillStroke_{clip_id}" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="{brand_glow}"/>
       <stop offset="55%" stop-color="{C_CYAN}"/>
       <stop offset="100%" stop-color="{C_AQUA}"/>
     </linearGradient>
   </defs>
 
-  <g clip-path="url(#{clip_id})">
-    <rect x="1.5" y="1.5" width="{width - 3}" height="{h - 3}" rx="{r}" fill="{C_CARD}"/>
-    <rect x="1.5" y="1.5" width="{width - 3}" height="{h - 3}" rx="{r}" fill="url(#pillGlow)"/>
-    <polygon points="-50,0 -15,0 -35,{h} -70,{h}" fill="{C_AQUA}" opacity="0.22">
-      <animateTransform attributeName="transform" type="translate"
-        values="-20 0;{width + 90} 0;{width + 90} 0" keyTimes="0;0.45;1"
-        dur="4.8s" begin="{delay}" repeatCount="indefinite"/>
-    </polygon>
-  </g>
-  <rect class="pill-border" x="1.5" y="1.5" width="{width - 3}" height="{h - 3}" rx="{r}" fill="none" stroke="url(#pillStroke)" stroke-width="1.6"/>
+  <g transform="translate(2, {y_offset})">
+    <g clip-path="url(#{clip_id})">
+      <rect x="0" y="0" width="{pill_w}" height="{pill_h}" rx="{r}" fill="{C_CARD}"/>
+      <rect x="0" y="0" width="{pill_w}" height="{pill_h}" rx="{r}" fill="url(#pillGlow_{clip_id})"/>
+      <polygon points="-50,0 -15,0 -35,{pill_h} -70,{pill_h}" fill="{C_AQUA}" opacity="0.22">
+        <animateTransform attributeName="transform" type="translate"
+          values="-20 0;{pill_w + 90} 0;{pill_w + 90} 0" keyTimes="0;0.45;1"
+          dur="4.8s" begin="{delay}" repeatCount="indefinite"/>
+      </polygon>
+    </g>
+    <rect class="pill-border" x="0.8" y="0.8" width="{pill_w - 1.6}" height="{pill_h - 1.6}" rx="{r}" fill="none" stroke="url(#pillStroke_{clip_id})" stroke-width="1.6"/>
 
-  {logo_svg}
-  <text x="{42 + (width - 50) / 2:.1f}" y="27" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, Ubuntu, sans-serif" font-size="14" font-weight="600" fill="{C_TEXT}">{safe}</text>
+    {logo_svg}
+    <text x="{42 + (pill_w - 50) / 2:.1f}" y="27" text-anchor="middle" font-family="{FONT_SANS}" font-size="14" font-weight="600" fill="{C_TEXT}">{safe}</text>
+  </g>
 </svg>
 '''
 
@@ -450,8 +291,9 @@ def build_project_card(
     gif_file: Path,
     logo_file: Path,
 ) -> str:
-    """Tarjeta de proyecto minimalista redondeada (v9) con GIF en vivo, logo libre y estetica teal/aqua."""
-    w, h, r = 580, 468, 22
+    """Tarjeta de proyecto redondeada (v10) con preview full-bleed, borde solo inferior y texto blanco."""
+    w, h, r = 580, 482, 22
+    preview_h = 326
     if not gif_file.exists():
         raise FileNotFoundError(f"GIF requerido no encontrado: {gif_file}")
     if not logo_file.exists():
@@ -466,12 +308,12 @@ def build_project_card(
     safe_line1 = html.escape(desc_lines[0], quote=True)
     safe_line2 = html.escape(desc_lines[1], quote=True)
 
-    # Pills rx=7 con shimmer
+    # Pills rx=7 con shimmer y fuente sans-serif
     tag_x = 20
-    tag_y = 421
+    tag_y = 436
     tags_svg: List[str] = []
     for tidx, t in enumerate(tags):
-        tw = est_w(t, 7.0) + 22
+        tw = est_w(t, 6.8) + 24
         if tag_x + tw > w - 20:
             break
         tags_svg.append(
@@ -487,8 +329,8 @@ def build_project_card(
                 stroke=C_TEAL,
                 stroke_opacity="0.95",
                 text=t,
-                font_family="ui-monospace, JetBrains Mono, monospace",
-                font_size="10.5",
+                font_family=FONT_SANS,
+                font_size="11.2",
                 text_color=C_AQUA,
                 delay=f"{tidx * 0.4:.2f}s",
                 dur="5.0s",
@@ -499,22 +341,17 @@ def build_project_card(
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{safe_title}">
   <defs>
     <clipPath id="cardClip_{card_key}">
-      <rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="{r}" ry="{r}"/>
+      <rect x="0" y="0" width="{w}" height="{h}" rx="{r}" ry="{r}"/>
     </clipPath>
 
     <clipPath id="gifClip_{card_key}">
-      <rect x="14" y="14" width="552" height="302" rx="14" ry="14"/>
+      <rect x="0" y="0" width="{w}" height="{preview_h}"/>
     </clipPath>
 
     <linearGradient id="cardBg_{card_key}" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="{C_CARD}"/>
       <stop offset="100%" stop-color="#06191e"/>
     </linearGradient>
-
-    <radialGradient id="glowTL_{card_key}" cx="12%" cy="8%" r="55%">
-      <stop offset="0%" stop-color="{C_TEAL}" stop-opacity="0.10"/>
-      <stop offset="100%" stop-color="{C_TEAL}" stop-opacity="0"/>
-    </radialGradient>
 
     <radialGradient id="glowBR_{card_key}" cx="90%" cy="92%" r="55%">
       <stop offset="0%" stop-color="{C_CYAN}" stop-opacity="0.09"/>
@@ -524,28 +361,27 @@ def build_project_card(
 
   <g clip-path="url(#cardClip_{card_key})">
     <rect width="{w}" height="{h}" fill="url(#cardBg_{card_key})"/>
-    <rect width="{w}" height="{h}" fill="url(#glowTL_{card_key})"/>
     <rect width="{w}" height="{h}" fill="url(#glowBR_{card_key})"/>
 
-    <!-- Marco interior redondeado para el GIF en vivo -->
+    <!-- Preview full-bleed (mismo ancho que la card) -->
     <g clip-path="url(#gifClip_{card_key})">
-      <rect x="14" y="14" width="552" height="302" fill="{C_VOID}"/>
-      <image href="{gif_uri}" x="14" y="14" width="552" height="302" preserveAspectRatio="xMidYMid slice"/>
+      <rect x="0" y="0" width="{w}" height="{preview_h}" fill="{C_VOID}"/>
+      <image href="{gif_uri}" x="0" y="0" width="{w}" height="{preview_h}" preserveAspectRatio="xMidYMid slice"/>
     </g>
-    <rect x="14" y="14" width="552" height="302" rx="14" fill="none" stroke="{C_CYAN}" stroke-opacity="0.34" stroke-width="1"/>
+    <line x1="0" y1="{preview_h}" x2="{w}" y2="{preview_h}" stroke="{C_CYAN}" stroke-opacity="0.22" stroke-width="1"/>
   </g>
 
-  <!-- Borde doble estatico acorde a v7 -->
-  <rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="{r}" fill="none" stroke="{C_BORDER}" stroke-width="1.5"/>
-  <rect x="1.5" y="1.5" width="{w - 3}" height="{h - 3}" rx="{r}" fill="none" stroke="{C_CYAN}" stroke-opacity="0.28" stroke-width="1"/>
+  <!-- Borde visible solo en la seccion inferior (titulo, descripcion y pills) -->
+  <path d="M 1 {preview_h} L 1 {h - r} A {r - 1} {r - 1} 0 0 0 {r} {h - 1} L {w - r} {h - 1} A {r - 1} {r - 1} 0 0 0 {w - 1} {h - r} L {w - 1} {preview_h}" fill="none" stroke="{C_BORDER}" stroke-width="1.5"/>
+  <path d="M 1.5 {preview_h} L 1.5 {h - r} A {r - 1.5} {r - 1.5} 0 0 0 {r} {h - 1.5} L {w - r} {h - 1.5} A {r - 1.5} {r - 1.5} 0 0 0 {w - 1.5} {h - r} L {w - 1.5} {preview_h}" fill="none" stroke="{C_CYAN}" stroke-opacity="0.30" stroke-width="1"/>
 
   <!-- Fila de encabezado minimalista: logo libre + titulo -->
-  <image href="{logo_uri}" x="20" y="332" width="34" height="34" preserveAspectRatio="xMidYMid meet"/>
-  <text x="66" y="357" font-family="-apple-system, BlinkMacSystemFont, Inter, Ubuntu, sans-serif" font-size="22" font-weight="800" fill="{C_TEXT}">{safe_title}</text>
+  <image href="{logo_uri}" x="20" y="344" width="34" height="34" preserveAspectRatio="xMidYMid meet"/>
+  <text x="66" y="369" font-family="{FONT_SANS}" font-size="22" font-weight="800" fill="#ffffff">{safe_title}</text>
 
-  <!-- Descripcion limpia de 2 lineas -->
-  <text x="20" y="386" font-family="-apple-system, BlinkMacSystemFont, Inter, Ubuntu, sans-serif" font-size="12.8" font-weight="500" fill="{C_MUTED}">{safe_line1}</text>
-  <text x="20" y="405" font-family="-apple-system, BlinkMacSystemFont, Inter, Ubuntu, sans-serif" font-size="12.8" font-weight="500" fill="{C_MUTED}">{safe_line2}</text>
+  <!-- Descripcion limpia de 2 lineas en blanco -->
+  <text x="20" y="399" font-family="{FONT_SANS}" font-size="12.8" font-weight="500" fill="#ffffff">{safe_line1}</text>
+  <text x="20" y="418" font-family="{FONT_SANS}" font-size="12.8" font-weight="500" fill="#ffffff">{safe_line2}</text>
 
   {''.join(tags_svg)}
 </svg>
@@ -640,7 +476,7 @@ def build_stack_showcase() -> str:
                     stroke=C_AQUA,
                     stroke_opacity="0.48",
                     text=lbl,
-                    font_family="-apple-system, BlinkMacSystemFont, Inter, Ubuntu, sans-serif",
+                    font_family=FONT_SANS,
                     font_size="13.5",
                     text_color=C_TEXT,
                     delay=f"{base_delay + idx * 0.45:.2f}s",
@@ -721,7 +557,7 @@ def build_stack_showcase() -> str:
   <!-- Pixel-art a la izquierda -->
   {rocket_svg}
 
-  <text x="{center_x:.0f}" y="54" text-anchor="middle" font-family="ui-monospace, JetBrains Mono, Ubuntu Mono, monospace" font-size="13" font-weight="700" letter-spacing="6" fill="{C_AQUA}">STACK</text>
+  <text x="{center_x:.0f}" y="54" text-anchor="middle" font-family="{FONT_SANS}" font-size="13" font-weight="700" letter-spacing="6" fill="{C_AQUA}">STACK</text>
 
   {render_row(row1, 84, "stackR1", 0.0)}
   {render_row(row2, 138, "stackR2", 0.35)}
@@ -733,22 +569,12 @@ def main() -> None:
     ASSETS.mkdir(parents=True, exist_ok=True)
 
     (ASSETS / "hero-main.svg").write_text(build_hero_main(), encoding="utf-8")
-    (ASSETS / "about-planet.svg").write_text(build_about_planet(), encoding="utf-8")
     (ASSETS / "stack-showcase.svg").write_text(build_stack_showcase(), encoding="utf-8")
 
     linkedin_logo = (
         '<g transform="translate(15, 11) scale(0.92)">'
         '<path fill="#0A66C2" d="M20.45 2H3.55A1.55 1.55 0 0 0 2 3.55v16.9A1.55 1.55 0 0 0 3.55 22h16.9A1.55 1.55 0 0 0 22 20.45V3.55A1.55 1.55 0 0 0 20.45 2z"/>'
         '<path fill="#FFFFFF" d="M8.08 18.8H5.35V9.98h2.73v8.82zM6.71 8.78a1.58 1.58 0 1 1 0-3.16 1.58 1.58 0 0 1 0 3.16zm12.09 10.02h-2.73v-4.29c0-1.02-.02-2.34-1.42-2.34-1.43 0-1.65 1.11-1.65 2.26v4.37H10.3V9.98h2.62v1.2h.04c.36-.69 1.26-1.42 2.59-1.42 2.77 0 3.25 1.82 3.25 4.2v4.84z"/>'
-        '</g>'
-    )
-    gmail_logo = (
-        '<g transform="translate(15, 12) scale(0.9)">'
-        '<path fill="#4285F4" d="M2 18.5V7.8l4.5 3.4V19H3.5A1.5 1.5 0 0 1 2 17.5z"/>'
-        '<path fill="#34A853" d="M22 18.5V7.8l-4.5 3.4V19h3a1.5 1.5 0 0 0 1.5-1.5z"/>'
-        '<path fill="#FBBC05" d="M17.5 11.2V5.5L22 8.9z"/>'
-        '<path fill="#EA4335" d="M6.5 11.2 12 15.3l5.5-4.1V5.5L12 9.6 6.5 5.5z"/>'
-        '<path fill="#C5221F" d="M2 8.9l4.5-3.4v5.7L2 7.8z"/>'
         '</g>'
     )
     portfolio_logo = (
@@ -758,27 +584,16 @@ def main() -> None:
         '<path d="M3.5 9h17M3.5 15h17"/>'
         '</g>'
     )
-    github_logo = (
-        '<g transform="translate(15, 11) scale(0.92)">'
-        '<path fill="#FFFFFF" fill-rule="evenodd" clip-rule="evenodd" '
-        'd="M12 2C6.475 2 2 6.475 2 12a9.994 9.994 0 0 0 6.838 9.488c.5.087.687-.213.687-.476 '
-        '0-.237-.013-1.024-.013-1.862-2.512.463-3.162-.612-3.362-1.175-.113-.288-.6-1.175-1.025-1.413-.35-.187-.85-.65-.013-.662.788-.013 '
-        '1.35.725 1.538 1.025.9 1.512 2.337 1.087 2.912.825.088-.65.35-1.087.638-1.337-2.225-.25-4.55-1.113-4.55-4.938 '
-        '0-1.088.387-1.987 1.025-2.688-.1-.25-.45-1.275.1-2.65 0 0 .837-.262 2.75 1.026a9.28 9.28 0 0 1 2.5-.338c.85 0 '
-        '1.7.112 2.5.337 1.912-1.3 2.75-1.024 2.75-1.024.55 1.375.2 2.4.1 2.65.637.7 1.025 1.587 1.025 2.687 '
-        '0 3.838-2.337 4.688-4.562 4.938.362.312.675.912.675 1.85 0 1.337-.013 2.412-.013 2.75 0 .262.188.574.688.474A10.016 '
-        '10.016 0 0 0 22 12c0-5.525-4.475-10-10-10z"/>'
-        '</g>'
-    )
 
     pills_spec = [
-        ("pill-linkedin.svg", "pillLiClip", "LinkedIn", "#0A66C2", linkedin_logo, 152, "0s"),
-        ("pill-email.svg", "pillEmClip", "Email", "#EA4335", gmail_logo, 134, "0.45s"),
-        ("pill-portfolio.svg", "pillPfClip", "Portfolio", "#1cabb0", portfolio_logo, 154, "0.9s"),
-        ("pill-repos.svg", "pillGhClip", "GitHub", "#1cabb0", github_logo, 148, "1.35s"),
+        ("pill-linkedin.svg", "pillLiClip", "LinkedIn", "#0A66C2", linkedin_logo, 176, "0s", 16, 62),
+        ("pill-portfolio.svg", "pillPfClip", "Portfolio", "#1cabb0", portfolio_logo, 176, "0.6s", 1, 46),
     ]
-    for fname, cid, lbl, glow_c, logo_svg, pw, d in pills_spec:
-        (ASSETS / fname).write_text(build_social_pill(cid, lbl, glow_c, logo_svg, pw, d), encoding="utf-8")
+    for fname, cid, lbl, glow_c, logo_svg, pw, d, y_off, ch in pills_spec:
+        (ASSETS / fname).write_text(
+            build_social_pill(cid, lbl, glow_c, logo_svg, pw, d, y_offset=y_off, canvas_h=ch),
+            encoding="utf-8",
+        )
 
     CARDS_DIR.mkdir(parents=True, exist_ok=True)
     cards_spec = [
@@ -837,7 +652,7 @@ def main() -> None:
             encoding="utf-8",
         )
 
-    print("Generated v7 core assets in", ASSETS, "and 4 v9 project cards in", CARDS_DIR)
+    print("Generated v10 assets in", ASSETS)
 
 
 if __name__ == "__main__":
