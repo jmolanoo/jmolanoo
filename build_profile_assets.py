@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generador de todos los assets SVG animados y redondeados para jmolanoo/jmolanoo (v12).
+"""Generador de todos los assets SVG animados y redondeados para jmolanoo/jmolanoo (v13).
 
 Paleta maestra monocromática + acento sutil aqua:
   - Void Base       : #0a0b0d
@@ -35,7 +35,7 @@ C_AQUA_SOFT = "#5ea8ad"
 FONT_SANS = "'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Ubuntu, sans-serif"
 
 ROOT = Path("/home/molano/Perfil_Profesional/GitHub/jmolanoo")
-ASSETS = ROOT / "assets" / "v12"
+ASSETS = ROOT / "assets" / "v13"
 CARDS_DIR = ASSETS
 PREVIEWS = ROOT / "assets" / "previews"
 LOGOS = ROOT / "assets" / "logos"
@@ -509,12 +509,12 @@ def load_icon_svg(key: str) -> str:
 
 def build_tech_stack() -> str:
     """Tarjeta unica unificada Tech Stack & Tools organizada por categorias estilo CV."""
-    w, h, r = 1200, 426, 22
+    w, h, r = 1200, 442, 22
     pad_x = 34
-    block_step = 78
+    block_step = 82
     start_y = 30
-    ph = 32
-    rx = 8
+    ph = 36
+    rx = 9
     gap = 8
 
     categories: List[Tuple[str, List[Tuple[str, str]]]] = [
@@ -606,10 +606,10 @@ def build_tech_stack() -> str:
         cx = float(pad_x)
         for col_idx, (icon_key, label) in enumerate(items):
             tw = est_pill_text_w(label)
-            pw = int(round(10 + 16 + 7 + tw + 12))
+            pw = int(round(10 + 20 + 8 + tw + 13))
             clip_id = f"tsClip_{row_idx}_{col_idx}"
             delay = f"{row_idx * 0.55 + col_idx * 0.28:.2f}s"
-            icon_markup = embed_icon_svg(icon_key, load_icon_svg(icon_key), 10, 8, 16)
+            icon_markup = embed_icon_svg(icon_key, load_icon_svg(icon_key), 10, 8, 20)
             safe_lbl = html.escape(label, quote=True)
 
             content_parts.append(
@@ -625,7 +625,7 @@ def build_tech_stack() -> str:
                 f'  </g>\n'
                 f'  <rect width="{pw}" height="{ph}" rx="{rx}" fill="none" stroke="#ffffff" stroke-opacity="0.11" stroke-width="1"/>\n'
                 f'  {icon_markup}\n'
-                f'  <text x="33" y="20.5" font-family="{FONT_SANS}" font-size="12.5" font-weight="500" fill="{C_TEXT}">{safe_lbl}</text>\n'
+                f'  <text x="38" y="22.5" font-family="{FONT_SANS}" font-size="12.8" font-weight="500" fill="{C_TEXT}">{safe_lbl}</text>\n'
                 f'</g>'
             )
             cx += pw + gap
@@ -763,7 +763,7 @@ def main() -> None:
             encoding="utf-8",
         )
 
-    print("Generated v12 assets in", ASSETS)
+    print("Generated v13 assets in", ASSETS)
 
 
 if __name__ == "__main__":
