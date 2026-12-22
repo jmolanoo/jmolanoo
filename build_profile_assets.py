@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generador de todos los assets SVG animados y redondeados para jmolanoo/jmolanoo (v11).
+"""Generador de todos los assets SVG animados y redondeados para jmolanoo/jmolanoo (v12).
 
 Paleta maestra monocromática + acento sutil aqua:
   - Void Base       : #0a0b0d
@@ -16,8 +16,9 @@ from __future__ import annotations
 
 import base64
 import html
+import re
 from pathlib import Path
-from typing import List, Tuple
+from typing import Dict, List, Tuple
 
 C_VOID = "#0a0b0d"
 C_CARD = "#111316"
@@ -34,10 +35,43 @@ C_AQUA_SOFT = "#5ea8ad"
 FONT_SANS = "'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Ubuntu, sans-serif"
 
 ROOT = Path("/home/molano/Perfil_Profesional/GitHub/jmolanoo")
-ASSETS = ROOT / "assets" / "v11"
+ASSETS = ROOT / "assets" / "v12"
 CARDS_DIR = ASSETS
 PREVIEWS = ROOT / "assets" / "previews"
 LOGOS = ROOT / "assets" / "logos"
+ICONS_DIR = ROOT / "assets" / "icons"
+
+INLINE_ICONS: Dict[str, str] = {
+    "restapi": (
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" '
+        f'stroke="{C_AQUA}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+        '<path d="M8 6L3 12l5 6"/>'
+        '<path d="M16 6l5 6-5 6"/>'
+        '<line x1="14" y1="4" x2="10" y2="20"/>'
+        '</svg>'
+    ),
+    "oauth": (
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" '
+        f'stroke="{C_AQUA}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+        '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>'
+        '<path d="M9 12l2 2 4-4"/>'
+        '</svg>'
+    ),
+    "fhir": (
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#E85D3F">'
+        '<path d="M12 2c.7 3.2 4.3 5.1 5.6 8.3 1.4 3.4-.3 8.1-4.1 9.5 1.3-1.6 1.5-3.9.4-5.6-.6 1.4-2 2.2-3.4 2.1'
+        '-.2-1.8.6-3.7 1.8-5.1-2.5.9-4.5 3.1-4.8 5.9-.9-1.1-1.3-2.6-1-4.1C7.1 9.4 9.5 6.8 11.4 4.1'
+        '.2-.7.4-1.4.6-2.1z"/>'
+        '</svg>'
+    ),
+    "ai": (
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" '
+        f'stroke="{C_AQUA}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+        '<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/>'
+        '<path d="M19 16l.9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9L19 16z"/>'
+        '</svg>'
+    ),
+}
 
 
 def est_w(text: str, char_w: float = 7.2) -> int:
@@ -371,44 +405,235 @@ def build_project_card(
 '''
 
 
-def build_stack_showcase() -> str:
-    """Tarjeta STACK editorial centrada con mesh monocromatico sobrio y borde estatico."""
-    w, h, r = 1200, 214, 22
-    row1 = ["Java", "Spring Boot", "Spring Security", "React", "Node.js", "Databases"]
-    row2 = ["Docker", "Tailwind CSS", "REST APIs", "Git & GitHub", "AI Integration"]
-    center_x = 600.0
+def est_pill_text_w(text: str) -> float:
+    """Ancho proporcional ajustado para texto de 12.5px en sans-serif."""
+    narrow = set("ilI., tfrj1")
+    wide = set("WMGOQmw")
+    total = 0.0
+    for ch in text:
+        if ch in narrow:
+            total += 3.8
+        elif ch in wide:
+            total += 8.4
+        elif ch.isupper():
+            total += 7.2
+        else:
+            total += 6.4
+    return total
 
-    def render_row(items: List[str], y: int, prefix: str, base_delay: float) -> str:
-        sized = [(lbl, est_w(lbl, 7.6) + 34) for lbl in items]
-        gap = 12
-        tot = sum(x[1] for x in sized) + gap * (len(sized) - 1)
-        cx = center_x - tot / 2.0
-        out: List[str] = []
-        for idx, (lbl, pw) in enumerate(sized):
-            out.append(
-                render_shimmer_pill(
-                    clip_id=f"{prefix}_{idx}",
-                    x=cx,
-                    y=y,
-                    pw=pw,
-                    ph=38,
-                    rx=9,
-                    fill=C_CARD,
-                    fill_opacity="0.84",
-                    stroke="#ffffff",
-                    stroke_opacity="0.14",
-                    text=lbl,
-                    font_family=FONT_SANS,
-                    font_size="13.5",
-                    text_color=C_TEXT,
-                    delay=f"{base_delay + idx * 0.45:.2f}s",
-                    dur="6.2s",
-                )
+
+def embed_icon_svg(key: str, raw_svg: str, x: float, y: float, size: int = 16) -> str:
+    """Incrusta un SVG de icono aislando todos sus IDs y clases CSS para evitar colisiones."""
+    cleaned = re.sub(r"<\?xml[^>]*\?>", "", raw_svg, flags=re.IGNORECASE)
+    cleaned = re.sub(r"<!DOCTYPE[^>]*>", "", cleaned, flags=re.IGNORECASE)
+    cleaned = re.sub(r"<!--.*?-->", "", cleaned, flags=re.DOTALL)
+    cleaned = re.sub(r"<title[^>]*>.*?</title>", "", cleaned, flags=re.DOTALL | re.IGNORECASE)
+    cleaned = re.sub(r"<metadata[^>]*>.*?</metadata>", "", cleaned, flags=re.DOTALL | re.IGNORECASE)
+    cleaned = cleaned.strip()
+
+    m_open = re.search(r"<svg\b([^>]*)>", cleaned, flags=re.DOTALL | re.IGNORECASE)
+    if not m_open:
+        raise ValueError(f"SVG inválido para icono '{key}'")
+    attrs_str = m_open.group(1)
+    end_idx = cleaned.rfind("</svg>")
+    if end_idx == -1:
+        raise ValueError(f"Falta </svg> en icono '{key}'")
+    inner = cleaned[m_open.end():end_idx]
+
+    # Extraer viewBox (fallback a width/height o 0 0 128 128)
+    m_vb = re.search(r'viewBox\s*=\s*["\']([^"\']+)["\']', attrs_str, flags=re.IGNORECASE)
+    if m_vb:
+        vb = " ".join(m_vb.group(1).split())
+    else:
+        mw = re.search(r'\bwidth\s*=\s*["\']([\d.]+)', attrs_str, flags=re.IGNORECASE)
+        mh = re.search(r'\bheight\s*=\s*["\']([\d.]+)', attrs_str, flags=re.IGNORECASE)
+        if mw and mh:
+            vb = f"0 0 {mw.group(1)} {mh.group(1)}"
+        else:
+            vb = "0 0 128 128"
+
+    # Normalizar atributos heredables clave del <svg> raíz (ej. fill/stroke en INLINE_ICONS)
+    inherit_attrs: List[str] = []
+    for attr in ("fill", "stroke", "stroke-width", "stroke-linecap", "stroke-linejoin"):
+        ma = re.search(rf'\b{attr}\s*=\s*["\']([^"\']+)["\']', attrs_str, flags=re.IGNORECASE)
+        if ma:
+            inherit_attrs.append(f'{attr}="{ma.group(1)}"')
+    inherit_str = (" " + " ".join(inherit_attrs)) if inherit_attrs else ""
+
+    prefix = f"ic_{re.sub(r'[^a-zA-Z0-9_]', '_', key)}_"
+
+    # Aislar todos los IDs y sus referencias url(#...) / href="#..." / xlink:href="#..."
+    found_ids = re.findall(r'\bid\s*=\s*["\']([^"\']+)["\']', inner)
+    unique_ids = sorted(set(found_ids), key=len, reverse=True)
+    inner = re.sub(r'\bxlink:href\s*=', 'href=', inner)
+    for oid in unique_ids:
+        nid = f"{prefix}{oid}"
+        esc = re.escape(oid)
+        inner = re.sub(rf'\bid\s*=\s*(["\']){esc}\1', rf'id=\1{nid}\1', inner)
+        inner = re.sub(rf'url\(\s*(["\']?)#{esc}\1\s*\)', rf'url(\1#{nid}\1)', inner)
+        inner = re.sub(rf'\bhref\s*=\s*(["\'])#{esc}\1', rf'href=\1#{nid}\1', inner)
+
+    # Aislar clases CSS dentro de <style> si el icono las declara
+    class_map: Dict[str, str] = {}
+
+    def rewrite_style(match: re.Match[str]) -> str:
+        css = match.group(1)
+        for cls_name in set(re.findall(r'\.([a-zA-Z_][a-zA-Z0-9_-]*)(?=\s*[,{:\.\s])', css)):
+            class_map[cls_name] = f"{prefix}{cls_name}"
+        for old_c in sorted(class_map.keys(), key=len, reverse=True):
+            new_c = class_map[old_c]
+            css = re.sub(rf'\.{re.escape(old_c)}(?![a-zA-Z0-9_-])', f'.{new_c}', css)
+        return f"<style>{css}</style>"
+
+    inner = re.sub(r"<style[^>]*>(.*?)</style>", rewrite_style, inner, flags=re.DOTALL | re.IGNORECASE)
+    if class_map:
+        def rewrite_class_attr(match: re.Match[str]) -> str:
+            quote = match.group(1)
+            tokens = match.group(2).split()
+            mapped = [class_map.get(t, t) for t in tokens]
+            return f'class={quote}{" ".join(mapped)}{quote}'
+
+        inner = re.sub(r'\bclass\s*=\s*(["\'])([^"\']+)\1', rewrite_class_attr, inner)
+
+    return f'<svg x="{x:.1f}" y="{y:.1f}" width="{size}" height="{size}" viewBox="{vb}"{inherit_str}>{inner}</svg>'
+
+
+def load_icon_svg(key: str) -> str:
+    if key in INLINE_ICONS:
+        return INLINE_ICONS[key]
+    icon_file = ICONS_DIR / f"{key}.svg"
+    if not icon_file.exists():
+        raise FileNotFoundError(f"Icono SVG no encontrado: {icon_file}")
+    return icon_file.read_text(encoding="utf-8")
+
+
+def build_tech_stack() -> str:
+    """Tarjeta unica unificada Tech Stack & Tools organizada por categorias estilo CV."""
+    w, h, r = 1200, 426, 22
+    pad_x = 34
+    block_step = 78
+    start_y = 30
+    ph = 32
+    rx = 8
+    gap = 8
+
+    categories: List[Tuple[str, List[Tuple[str, str]]]] = [
+        (
+            "BACKEND & APIS",
+            [
+                ("java", "Java"),
+                ("spring", "Spring Boot"),
+                ("hibernate", "Hibernate"),
+                ("python", "Python"),
+                ("fastapi", "FastAPI"),
+                ("nodejs", "Node.js"),
+                ("express", "Express"),
+                ("restapi", "REST APIs"),
+            ],
+        ),
+        (
+            "FRONTEND & UI",
+            [
+                ("react", "React"),
+                ("typescript", "TypeScript"),
+                ("javascript", "JavaScript"),
+                ("vite", "Vite"),
+                ("tailwindcss", "Tailwind CSS"),
+                ("bootstrap", "Bootstrap"),
+                ("html5", "HTML5"),
+                ("css3", "CSS3"),
+            ],
+        ),
+        (
+            "DATABASES & INFRASTRUCTURE",
+            [
+                ("mysql", "MySQL"),
+                ("postgresql", "PostgreSQL"),
+                ("mongodb", "MongoDB"),
+                ("sqlite", "SQLite"),
+                ("docker", "Docker"),
+                ("nginx", "Nginx"),
+                ("linux", "Linux"),
+                ("bash", "Bash"),
+                ("githubactions", "GitHub Actions"),
+            ],
+        ),
+        (
+            "SECURITY, TESTING & AI",
+            [
+                ("springsecurity", "Spring Security"),
+                ("jwt", "JWT"),
+                ("oauth", "OAuth 2.0"),
+                ("zod", "Zod"),
+                ("fhir", "HL7 FHIR"),
+                ("junit", "JUnit"),
+                ("pytest", "Pytest"),
+                ("vitest", "Vitest"),
+                ("ai", "AI Integration"),
+            ],
+        ),
+        (
+            "WORKFLOW & DEV TOOLS",
+            [
+                ("git", "Git"),
+                ("github", "GitHub"),
+                ("vscode", "VS Code"),
+                ("intellij", "IntelliJ IDEA"),
+                ("postman", "Postman"),
+                ("maven", "Maven"),
+                ("npm", "npm"),
+                ("markdown", "Markdown"),
+            ],
+        ),
+    ]
+
+    content_parts: List[str] = []
+    for row_idx, (cat_title, items) in enumerate(categories):
+        label_y = start_y + row_idx * block_step
+        pills_y = label_y + 18
+        safe_cat = html.escape(cat_title, quote=True)
+        line_start_x = pad_x + len(cat_title) * 7.6 + 14
+
+        content_parts.append(
+            f'<text x="{pad_x}" y="{label_y + 6}" font-family="{FONT_SANS}" font-size="10.5" '
+            f'font-weight="700" letter-spacing="2.2" fill="{C_AQUA}" fill-opacity="0.88">{safe_cat}</text>'
+        )
+        content_parts.append(
+            f'<line x1="{line_start_x:.1f}" y1="{label_y + 2.5:.1f}" x2="{w - pad_x}" y2="{label_y + 2.5:.1f}" '
+            f'stroke="#ffffff" stroke-opacity="0.08" stroke-width="1"/>'
+        )
+
+        cx = float(pad_x)
+        for col_idx, (icon_key, label) in enumerate(items):
+            tw = est_pill_text_w(label)
+            pw = int(round(10 + 16 + 7 + tw + 12))
+            clip_id = f"tsClip_{row_idx}_{col_idx}"
+            delay = f"{row_idx * 0.55 + col_idx * 0.28:.2f}s"
+            icon_markup = embed_icon_svg(icon_key, load_icon_svg(icon_key), 10, 8, 16)
+            safe_lbl = html.escape(label, quote=True)
+
+            content_parts.append(
+                f'<g transform="translate({cx:.1f}, {pills_y})">\n'
+                f'  <defs><clipPath id="{clip_id}"><rect width="{pw}" height="{ph}" rx="{rx}" ry="{rx}"/></clipPath></defs>\n'
+                f'  <g clip-path="url(#{clip_id})">\n'
+                f'    <rect width="{pw}" height="{ph}" rx="{rx}" fill="{C_CARD}" fill-opacity="0.84"/>\n'
+                f'    <polygon points="-40,0 -14,0 -30,{ph} -56,{ph}" fill="#ffffff" opacity="0.055">\n'
+                f'      <animateTransform attributeName="transform" type="translate" '
+                f'values="-18 0;{pw + 78} 0;{pw + 78} 0" keyTimes="0;0.38;1" '
+                f'dur="7.2s" begin="{delay}" repeatCount="indefinite"/>\n'
+                f'    </polygon>\n'
+                f'  </g>\n'
+                f'  <rect width="{pw}" height="{ph}" rx="{rx}" fill="none" stroke="#ffffff" stroke-opacity="0.11" stroke-width="1"/>\n'
+                f'  {icon_markup}\n'
+                f'  <text x="33" y="20.5" font-family="{FONT_SANS}" font-size="12.5" font-weight="500" fill="{C_TEXT}">{safe_lbl}</text>\n'
+                f'</g>'
             )
             cx += pw + gap
-        return "\n  ".join(out)
 
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Main Tech Stack">
+        row_right = cx - gap
+        assert row_right <= w - pad_x, f"Fila '{cat_title}' desborda: {row_right:.1f} > {w - pad_x}"
+
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Tech Stack and Tools">
   <defs>
     <clipPath id="stackClip">
       <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="{r}" ry="{r}"/>
@@ -428,28 +653,25 @@ def build_stack_showcase() -> str:
   <g clip-path="url(#stackClip)">
     <rect width="{w}" height="{h}" fill="url(#stackBg)"/>
 
-    <!-- Mesh monocromatico sobrio con un toque ambiental muy sutil de teal oscuro -->
-    <ellipse cx="220" cy="175" rx="280" ry="130" fill="#232830" opacity="0.36" filter="url(#stackBlur)">
-      <animate attributeName="cx" values="220;340;220" dur="16s" repeatCount="indefinite"/>
-      <animate attributeName="cy" values="175;120;175" dur="14s" repeatCount="indefinite"/>
+    <!-- Mesh monocromatico sobrio con toque ambiental muy sutil de teal oscuro -->
+    <ellipse cx="220" cy="340" rx="320" ry="180" fill="#232830" opacity="0.36" filter="url(#stackBlur)">
+      <animate attributeName="cx" values="220;360;220" dur="18s" repeatCount="indefinite"/>
+      <animate attributeName="cy" values="340;260;340" dur="15s" repeatCount="indefinite"/>
     </ellipse>
-    <ellipse cx="520" cy="40" rx="260" ry="120" fill="#1b2026" opacity="0.40" filter="url(#stackBlur)">
-      <animate attributeName="cx" values="520;660;520" dur="15s" repeatCount="indefinite"/>
+    <ellipse cx="560" cy="70" rx="300" ry="160" fill="#1b2026" opacity="0.40" filter="url(#stackBlur)">
+      <animate attributeName="cx" values="560;720;560" dur="16s" repeatCount="indefinite"/>
     </ellipse>
-    <ellipse cx="880" cy="170" rx="280" ry="130" fill="#2b313a" opacity="0.24" filter="url(#stackBlur)">
-      <animate attributeName="cx" values="880;740;880" dur="18s" repeatCount="indefinite"/>
+    <ellipse cx="920" cy="330" rx="320" ry="175" fill="#2b313a" opacity="0.24" filter="url(#stackBlur)">
+      <animate attributeName="cx" values="920;760;920" dur="19s" repeatCount="indefinite"/>
     </ellipse>
-    <ellipse cx="980" cy="55" rx="240" ry="115" fill="#19363b" opacity="0.26" filter="url(#stackBlur)">
-      <animate attributeName="cx" values="980;840;980" dur="17s" repeatCount="indefinite"/>
+    <ellipse cx="1010" cy="110" rx="280" ry="155" fill="#19363b" opacity="0.26" filter="url(#stackBlur)">
+      <animate attributeName="cx" values="1010;860;1010" dur="17s" repeatCount="indefinite"/>
     </ellipse>
   </g>
 
   <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="{r}" fill="none" stroke="{C_BORDER}" stroke-width="1.2"/>
 
-  <text x="{center_x:.0f}" y="46" text-anchor="middle" font-family="{FONT_SANS}" font-size="11.5" font-weight="700" letter-spacing="5" fill="{C_AQUA}" fill-opacity="0.88">STACK</text>
-
-  {render_row(row1, 74, "stackR1", 0.0)}
-  {render_row(row2, 128, "stackR2", 0.35)}
+  {chr(10).join("  " + p for p in content_parts)}
 </svg>
 '''
 
@@ -458,7 +680,7 @@ def main() -> None:
     ASSETS.mkdir(parents=True, exist_ok=True)
 
     (ASSETS / "hero-main.svg").write_text(build_hero_main(), encoding="utf-8")
-    (ASSETS / "stack-showcase.svg").write_text(build_stack_showcase(), encoding="utf-8")
+    (ASSETS / "tech-stack.svg").write_text(build_tech_stack(), encoding="utf-8")
 
     linkedin_logo = (
         '<g transform="translate(15, 11) scale(0.92)">'
@@ -541,7 +763,7 @@ def main() -> None:
             encoding="utf-8",
         )
 
-    print("Generated v11 assets in", ASSETS)
+    print("Generated v12 assets in", ASSETS)
 
 
 if __name__ == "__main__":
